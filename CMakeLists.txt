@@ -36,4 +36,5 @@ target_link_libraries(subscale PRIVATE lsm6dsv16x)
 
 target_include_directories(subscale PRIVATE ${LIBCAMERA_INCLUDE_DIRS})
 target_link_libraries(subscale PRIVATE ${LIBCAMERA_LIBRARIES})
+
 ]]#
