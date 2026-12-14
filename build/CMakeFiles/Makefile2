@@ -275,6 +275,7 @@ test/clean: test/CMakeFiles/alignment_test.dir/clean
 
 # All Build rule for target.
 CMakeFiles/subscale.dir/all: src/i2c_driver/CMakeFiles/i2c_driver.dir/all
+CMakeFiles/subscale.dir/all: src/bmp581_lib/CMakeFiles/bmp581_lib.dir/all
 CMakeFiles/subscale.dir/all: src/icm20948_lib/CMakeFiles/icm20948_lib.dir/all
 CMakeFiles/subscale.dir/all: src/drv8848/CMakeFiles/drv8848.dir/all
 CMakeFiles/subscale.dir/all: src/LSM6DSOX/CMakeFiles/lsm6dsv16x.dir/all
@@ -286,7 +287,7 @@ CMakeFiles/subscale.dir/all: src/timer_driver/CMakeFiles/timer_driver.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/subscale.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/payload/subscale_26_27/build/CMakeFiles 12
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/payload/subscale_26_27/build/CMakeFiles 14
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/subscale.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/payload/subscale_26_27/build/CMakeFiles 0
 .PHONY : CMakeFiles/subscale.dir/rule

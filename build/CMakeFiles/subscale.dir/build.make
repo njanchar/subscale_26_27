@@ -101,6 +101,7 @@ subscale: src/icm20948_lib/libicm20948_lib.a
 subscale: src/drv8848/libdrv8848.a
 subscale: src/LSM6DSOX/liblsm6dsv16x.a
 subscale: src/timer_driver/libtimer_driver.a
+subscale: src/bmp581_lib/libbmp581_lib.a
 subscale: src/i2c_driver/libi2c_driver.a
 subscale: CMakeFiles/subscale.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/payload/subscale_26_27/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable subscale"

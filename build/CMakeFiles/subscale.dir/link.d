@@ -9,6 +9,7 @@ subscale: \
   src/LSM6DSOX/liblsm6dsv16x.a \
   src/timer_driver/libtimer_driver.a \
   /usr/lib/gcc/aarch64-linux-gnu/14/../../../../lib/libwiringPi.so \
+  src/bmp581_lib/libbmp581_lib.a \
   src/i2c_driver/libi2c_driver.a \
   /usr/lib/gcc/aarch64-linux-gnu/14/libstdc++.so \
   /usr/lib/gcc/aarch64-linux-gnu/14/../../../aarch64-linux-gnu/libm.so \
@@ -57,6 +58,8 @@ src/LSM6DSOX/liblsm6dsv16x.a:
 src/timer_driver/libtimer_driver.a:
 
 /usr/lib/gcc/aarch64-linux-gnu/14/../../../../lib/libwiringPi.so:
+
+src/bmp581_lib/libbmp581_lib.a:
 
 src/i2c_driver/libi2c_driver.a:
 

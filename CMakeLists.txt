@@ -20,6 +20,7 @@ target_link_libraries(subscale PRIVATE drv8848)
 target_link_libraries(subscale PRIVATE lsm6dsv16x)
 target_link_libraries(subscale PRIVATE timer_driver)
 target_link_libraries(subscale PRIVATE wiringPi)
+target_link_libraries(subscale PRIVATE bmp581_lib)
 
 #[[
 find_package(PkgConfig REQUIRED)
