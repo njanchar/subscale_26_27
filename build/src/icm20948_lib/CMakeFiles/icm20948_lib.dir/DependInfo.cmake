@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/rocketpayload/subscale/subscale_26_27/src/icm20948_lib/icm20948_lib.c" "src/icm20948_lib/CMakeFiles/icm20948_lib.dir/icm20948_lib.c.o" "gcc" "src/icm20948_lib/CMakeFiles/icm20948_lib.dir/icm20948_lib.c.o.d"
+  "/home/payload/subscale_26_27/src/icm20948_lib/icm20948_lib.c" "src/icm20948_lib/CMakeFiles/icm20948_lib.dir/icm20948_lib.c.o" "gcc" "src/icm20948_lib/CMakeFiles/icm20948_lib.dir/icm20948_lib.c.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

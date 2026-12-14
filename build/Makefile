@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/rocketpayload/subscale/subscale_26_27
+CMAKE_SOURCE_DIR = /home/payload/subscale_26_27
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/rocketpayload/subscale/subscale_26_27/build
+CMAKE_BINARY_DIR = /home/payload/subscale_26_27/build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -87,16 +87,16 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/rocketpayload/subscale/subscale_26_27/build/CMakeFiles /home/rocketpayload/subscale/subscale_26_27/build//CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/payload/subscale_26_27/build/CMakeFiles /home/payload/subscale_26_27/build//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/rocketpayload/subscale/subscale_26_27/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/payload/subscale_26_27/build/CMakeFiles 0
 .PHONY : all
 
 # The main codegen target
 codegen: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/rocketpayload/subscale/subscale_26_27/build/CMakeFiles /home/rocketpayload/subscale/subscale_26_27/build//CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/payload/subscale_26_27/build/CMakeFiles /home/payload/subscale_26_27/build//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 codegen
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/rocketpayload/subscale/subscale_26_27/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/payload/subscale_26_27/build/CMakeFiles 0
 .PHONY : codegen
 
 # The main clean target
@@ -279,29 +279,29 @@ timer_driver/fast:
 	$(MAKE) $(MAKESILENT) -f src/timer_driver/CMakeFiles/timer_driver.dir/build.make src/timer_driver/CMakeFiles/timer_driver.dir/build
 .PHONY : timer_driver/fast
 
-main2.o: main2.cpp.o
-.PHONY : main2.o
+main.o: main.cpp.o
+.PHONY : main.o
 
 # target to build an object file
-main2.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/subscale.dir/build.make CMakeFiles/subscale.dir/main2.cpp.o
-.PHONY : main2.cpp.o
+main.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/subscale.dir/build.make CMakeFiles/subscale.dir/main.cpp.o
+.PHONY : main.cpp.o
 
-main2.i: main2.cpp.i
-.PHONY : main2.i
+main.i: main.cpp.i
+.PHONY : main.i
 
 # target to preprocess a source file
-main2.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/subscale.dir/build.make CMakeFiles/subscale.dir/main2.cpp.i
-.PHONY : main2.cpp.i
+main.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/subscale.dir/build.make CMakeFiles/subscale.dir/main.cpp.i
+.PHONY : main.cpp.i
 
-main2.s: main2.cpp.s
-.PHONY : main2.s
+main.s: main.cpp.s
+.PHONY : main.s
 
 # target to generate assembly for a file
-main2.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/subscale.dir/build.make CMakeFiles/subscale.dir/main2.cpp.s
-.PHONY : main2.cpp.s
+main.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/subscale.dir/build.make CMakeFiles/subscale.dir/main.cpp.s
+.PHONY : main.cpp.s
 
 # Help Target
 help:
@@ -324,9 +324,9 @@ help:
 	@echo "... lsm_test"
 	@echo "... subscale"
 	@echo "... timer_driver"
-	@echo "... main2.o"
-	@echo "... main2.i"
-	@echo "... main2.s"
+	@echo "... main.o"
+	@echo "... main.i"
+	@echo "... main.s"
 .PHONY : help
 
 

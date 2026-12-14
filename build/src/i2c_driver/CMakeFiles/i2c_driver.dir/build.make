@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/rocketpayload/subscale/subscale_26_27
+CMAKE_SOURCE_DIR = /home/payload/subscale_26_27
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/rocketpayload/subscale/subscale_26_27/build
+CMAKE_BINARY_DIR = /home/payload/subscale_26_27/build
 
 # Include any dependencies generated for this target.
 include src/i2c_driver/CMakeFiles/i2c_driver.dir/depend.make
@@ -73,18 +73,18 @@ src/i2c_driver/CMakeFiles/i2c_driver.dir/codegen:
 .PHONY : src/i2c_driver/CMakeFiles/i2c_driver.dir/codegen
 
 src/i2c_driver/CMakeFiles/i2c_driver.dir/i2c_driver.c.o: src/i2c_driver/CMakeFiles/i2c_driver.dir/flags.make
-src/i2c_driver/CMakeFiles/i2c_driver.dir/i2c_driver.c.o: /home/rocketpayload/subscale/subscale_26_27/src/i2c_driver/i2c_driver.c
+src/i2c_driver/CMakeFiles/i2c_driver.dir/i2c_driver.c.o: /home/payload/subscale_26_27/src/i2c_driver/i2c_driver.c
 src/i2c_driver/CMakeFiles/i2c_driver.dir/i2c_driver.c.o: src/i2c_driver/CMakeFiles/i2c_driver.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/rocketpayload/subscale/subscale_26_27/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object src/i2c_driver/CMakeFiles/i2c_driver.dir/i2c_driver.c.o"
-	cd /home/rocketpayload/subscale/subscale_26_27/build/src/i2c_driver && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT src/i2c_driver/CMakeFiles/i2c_driver.dir/i2c_driver.c.o -MF CMakeFiles/i2c_driver.dir/i2c_driver.c.o.d -o CMakeFiles/i2c_driver.dir/i2c_driver.c.o -c /home/rocketpayload/subscale/subscale_26_27/src/i2c_driver/i2c_driver.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/payload/subscale_26_27/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object src/i2c_driver/CMakeFiles/i2c_driver.dir/i2c_driver.c.o"
+	cd /home/payload/subscale_26_27/build/src/i2c_driver && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT src/i2c_driver/CMakeFiles/i2c_driver.dir/i2c_driver.c.o -MF CMakeFiles/i2c_driver.dir/i2c_driver.c.o.d -o CMakeFiles/i2c_driver.dir/i2c_driver.c.o -c /home/payload/subscale_26_27/src/i2c_driver/i2c_driver.c
 
 src/i2c_driver/CMakeFiles/i2c_driver.dir/i2c_driver.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/i2c_driver.dir/i2c_driver.c.i"
-	cd /home/rocketpayload/subscale/subscale_26_27/build/src/i2c_driver && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/rocketpayload/subscale/subscale_26_27/src/i2c_driver/i2c_driver.c > CMakeFiles/i2c_driver.dir/i2c_driver.c.i
+	cd /home/payload/subscale_26_27/build/src/i2c_driver && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/payload/subscale_26_27/src/i2c_driver/i2c_driver.c > CMakeFiles/i2c_driver.dir/i2c_driver.c.i
 
 src/i2c_driver/CMakeFiles/i2c_driver.dir/i2c_driver.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/i2c_driver.dir/i2c_driver.c.s"
-	cd /home/rocketpayload/subscale/subscale_26_27/build/src/i2c_driver && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/rocketpayload/subscale/subscale_26_27/src/i2c_driver/i2c_driver.c -o CMakeFiles/i2c_driver.dir/i2c_driver.c.s
+	cd /home/payload/subscale_26_27/build/src/i2c_driver && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/payload/subscale_26_27/src/i2c_driver/i2c_driver.c -o CMakeFiles/i2c_driver.dir/i2c_driver.c.s
 
 # Object files for target i2c_driver
 i2c_driver_OBJECTS = \
@@ -96,19 +96,19 @@ i2c_driver_EXTERNAL_OBJECTS =
 src/i2c_driver/libi2c_driver.a: src/i2c_driver/CMakeFiles/i2c_driver.dir/i2c_driver.c.o
 src/i2c_driver/libi2c_driver.a: src/i2c_driver/CMakeFiles/i2c_driver.dir/build.make
 src/i2c_driver/libi2c_driver.a: src/i2c_driver/CMakeFiles/i2c_driver.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/rocketpayload/subscale/subscale_26_27/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking C static library libi2c_driver.a"
-	cd /home/rocketpayload/subscale/subscale_26_27/build/src/i2c_driver && $(CMAKE_COMMAND) -P CMakeFiles/i2c_driver.dir/cmake_clean_target.cmake
-	cd /home/rocketpayload/subscale/subscale_26_27/build/src/i2c_driver && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/i2c_driver.dir/link.txt --verbose=$(VERBOSE)
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/payload/subscale_26_27/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking C static library libi2c_driver.a"
+	cd /home/payload/subscale_26_27/build/src/i2c_driver && $(CMAKE_COMMAND) -P CMakeFiles/i2c_driver.dir/cmake_clean_target.cmake
+	cd /home/payload/subscale_26_27/build/src/i2c_driver && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/i2c_driver.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
 src/i2c_driver/CMakeFiles/i2c_driver.dir/build: src/i2c_driver/libi2c_driver.a
 .PHONY : src/i2c_driver/CMakeFiles/i2c_driver.dir/build
 
 src/i2c_driver/CMakeFiles/i2c_driver.dir/clean:
-	cd /home/rocketpayload/subscale/subscale_26_27/build/src/i2c_driver && $(CMAKE_COMMAND) -P CMakeFiles/i2c_driver.dir/cmake_clean.cmake
+	cd /home/payload/subscale_26_27/build/src/i2c_driver && $(CMAKE_COMMAND) -P CMakeFiles/i2c_driver.dir/cmake_clean.cmake
 .PHONY : src/i2c_driver/CMakeFiles/i2c_driver.dir/clean
 
 src/i2c_driver/CMakeFiles/i2c_driver.dir/depend:
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/rocketpayload/subscale/subscale_26_27 /home/rocketpayload/subscale/subscale_26_27/src/i2c_driver /home/rocketpayload/subscale/subscale_26_27/build /home/rocketpayload/subscale/subscale_26_27/build/src/i2c_driver /home/rocketpayload/subscale/subscale_26_27/build/src/i2c_driver/CMakeFiles/i2c_driver.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/payload/subscale_26_27/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/payload/subscale_26_27 /home/payload/subscale_26_27/src/i2c_driver /home/payload/subscale_26_27/build /home/payload/subscale_26_27/build/src/i2c_driver /home/payload/subscale_26_27/build/src/i2c_driver/CMakeFiles/i2c_driver.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : src/i2c_driver/CMakeFiles/i2c_driver.dir/depend
 

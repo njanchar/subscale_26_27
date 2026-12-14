@@ -1,7 +1,7 @@
 src/gpsPA1010D_lib/CMakeFiles/gpsPA1010D_lib.dir/gpsPA1010D_lib.c.o: \
- /home/rocketpayload/subscale/subscale_26_27/src/gpsPA1010D_lib/gpsPA1010D_lib.c \
+ /home/payload/subscale_26_27/src/gpsPA1010D_lib/gpsPA1010D_lib.c \
  /usr/include/stdc-predef.h \
- /home/rocketpayload/subscale/subscale_26_27/src/gpsPA1010D_lib/include/gpsPA1010D_lib.h \
+ /home/payload/subscale_26_27/src/gpsPA1010D_lib/include/gpsPA1010D_lib.h \
  /usr/lib/gcc/aarch64-linux-gnu/14/include/stdint.h /usr/include/stdint.h \
  /usr/include/aarch64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \

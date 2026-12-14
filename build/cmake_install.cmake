@@ -1,4 +1,4 @@
-# Install script for directory: /home/rocketpayload/subscale/subscale_26_27
+# Install script for directory: /home/payload/subscale_26_27
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -44,48 +44,48 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/rocketpayload/subscale/subscale_26_27/build/src/i2c_driver/cmake_install.cmake")
+  include("/home/payload/subscale_26_27/build/src/i2c_driver/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/rocketpayload/subscale/subscale_26_27/build/src/bmp581_lib/cmake_install.cmake")
+  include("/home/payload/subscale_26_27/build/src/bmp581_lib/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/rocketpayload/subscale/subscale_26_27/build/src/gpsPA1010D_lib/cmake_install.cmake")
+  include("/home/payload/subscale_26_27/build/src/gpsPA1010D_lib/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/rocketpayload/subscale/subscale_26_27/build/src/icm20948_lib/cmake_install.cmake")
+  include("/home/payload/subscale_26_27/build/src/icm20948_lib/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/rocketpayload/subscale/subscale_26_27/build/src/drv8848/cmake_install.cmake")
+  include("/home/payload/subscale_26_27/build/src/drv8848/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/rocketpayload/subscale/subscale_26_27/build/src/LSM6DSOX/cmake_install.cmake")
+  include("/home/payload/subscale_26_27/build/src/LSM6DSOX/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/rocketpayload/subscale/subscale_26_27/build/test/cmake_install.cmake")
+  include("/home/payload/subscale_26_27/build/test/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/rocketpayload/subscale/subscale_26_27/build/src/timer_driver/cmake_install.cmake")
+  include("/home/payload/subscale_26_27/build/src/timer_driver/cmake_install.cmake")
 endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "/home/rocketpayload/subscale/subscale_26_27/build/install_local_manifest.txt"
+  file(WRITE "/home/payload/subscale_26_27/build/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()
 if(CMAKE_INSTALL_COMPONENT)
@@ -101,6 +101,6 @@ else()
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "/home/rocketpayload/subscale/subscale_26_27/build/${CMAKE_INSTALL_MANIFEST}"
+  file(WRITE "/home/payload/subscale_26_27/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

@@ -1,7 +1,7 @@
 src/timer_driver/CMakeFiles/timer_driver.dir/timer_driver.c.o: \
- /home/rocketpayload/subscale/subscale_26_27/src/timer_driver/timer_driver.c \
+ /home/payload/subscale_26_27/src/timer_driver/timer_driver.c \
  /usr/include/stdc-predef.h \
- /home/rocketpayload/subscale/subscale_26_27/src/timer_driver/include/timer_driver.h \
+ /home/payload/subscale_26_27/src/timer_driver/include/timer_driver.h \
  /usr/include/stdio.h \
  /usr/include/aarch64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \

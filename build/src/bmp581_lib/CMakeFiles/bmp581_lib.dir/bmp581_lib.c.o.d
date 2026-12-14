@@ -1,7 +1,7 @@
 src/bmp581_lib/CMakeFiles/bmp581_lib.dir/bmp581_lib.c.o: \
- /home/rocketpayload/subscale/subscale_26_27/src/bmp581_lib/bmp581_lib.c \
+ /home/payload/subscale_26_27/src/bmp581_lib/bmp581_lib.c \
  /usr/include/stdc-predef.h \
- /home/rocketpayload/subscale/subscale_26_27/src/bmp581_lib/include/bmp581_lib.h \
+ /home/payload/subscale_26_27/src/bmp581_lib/include/bmp581_lib.h \
  /usr/lib/gcc/aarch64-linux-gnu/14/include/stdint.h /usr/include/stdint.h \
  /usr/include/aarch64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \
@@ -28,7 +28,7 @@ src/bmp581_lib/CMakeFiles/bmp581_lib.dir/bmp581_lib.c.o: \
  /usr/include/aarch64-linux-gnu/bits/mathcalls-macros.h \
  /usr/include/aarch64-linux-gnu/bits/mathcalls-helper-functions.h \
  /usr/include/aarch64-linux-gnu/bits/mathcalls.h \
- /home/rocketpayload/subscale/subscale_26_27/src/i2c_driver/include/i2c_driver.h \
+ /home/payload/subscale_26_27/src/i2c_driver/include/i2c_driver.h \
  /usr/include/stdio.h /usr/lib/gcc/aarch64-linux-gnu/14/include/stddef.h \
  /usr/lib/gcc/aarch64-linux-gnu/14/include/stdarg.h \
  /usr/include/aarch64-linux-gnu/bits/types/__fpos_t.h \

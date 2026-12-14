@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/rocketpayload/subscale/subscale_26_27
+CMAKE_SOURCE_DIR = /home/payload/subscale_26_27
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/rocketpayload/subscale/subscale_26_27/build
+CMAKE_BINARY_DIR = /home/payload/subscale_26_27/build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -87,21 +87,21 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(CMAKE_COMMAND) -E cmake_progress_start /home/rocketpayload/subscale/subscale_26_27/build/CMakeFiles /home/rocketpayload/subscale/subscale_26_27/build/src/i2c_driver//CMakeFiles/progress.marks
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/i2c_driver/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/rocketpayload/subscale/subscale_26_27/build/CMakeFiles 0
+	cd /home/payload/subscale_26_27/build && $(CMAKE_COMMAND) -E cmake_progress_start /home/payload/subscale_26_27/build/CMakeFiles /home/payload/subscale_26_27/build/src/i2c_driver//CMakeFiles/progress.marks
+	cd /home/payload/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/i2c_driver/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/payload/subscale_26_27/build/CMakeFiles 0
 .PHONY : all
 
 # The main codegen target
 codegen: cmake_check_build_system
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(CMAKE_COMMAND) -E cmake_progress_start /home/rocketpayload/subscale/subscale_26_27/build/CMakeFiles /home/rocketpayload/subscale/subscale_26_27/build/src/i2c_driver//CMakeFiles/progress.marks
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/i2c_driver/codegen
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/rocketpayload/subscale/subscale_26_27/build/CMakeFiles 0
+	cd /home/payload/subscale_26_27/build && $(CMAKE_COMMAND) -E cmake_progress_start /home/payload/subscale_26_27/build/CMakeFiles /home/payload/subscale_26_27/build/src/i2c_driver//CMakeFiles/progress.marks
+	cd /home/payload/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/i2c_driver/codegen
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/payload/subscale_26_27/build/CMakeFiles 0
 .PHONY : codegen
 
 # The main clean target
 clean:
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/i2c_driver/clean
+	cd /home/payload/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/i2c_driver/clean
 .PHONY : clean
 
 # The main clean target
@@ -110,22 +110,22 @@ clean/fast: clean
 
 # Prepare targets for installation.
 preinstall: all
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/i2c_driver/preinstall
+	cd /home/payload/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/i2c_driver/preinstall
 .PHONY : preinstall
 
 # Prepare targets for installation.
 preinstall/fast:
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/i2c_driver/preinstall
+	cd /home/payload/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/i2c_driver/preinstall
 .PHONY : preinstall/fast
 
 # clear depends
 depend:
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
+	cd /home/payload/subscale_26_27/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
 # Convenience name for target.
 src/i2c_driver/CMakeFiles/i2c_driver.dir/rule:
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/i2c_driver/CMakeFiles/i2c_driver.dir/rule
+	cd /home/payload/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/i2c_driver/CMakeFiles/i2c_driver.dir/rule
 .PHONY : src/i2c_driver/CMakeFiles/i2c_driver.dir/rule
 
 # Convenience name for target.
@@ -134,7 +134,7 @@ i2c_driver: src/i2c_driver/CMakeFiles/i2c_driver.dir/rule
 
 # fast build rule for target.
 i2c_driver/fast:
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f src/i2c_driver/CMakeFiles/i2c_driver.dir/build.make src/i2c_driver/CMakeFiles/i2c_driver.dir/build
+	cd /home/payload/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f src/i2c_driver/CMakeFiles/i2c_driver.dir/build.make src/i2c_driver/CMakeFiles/i2c_driver.dir/build
 .PHONY : i2c_driver/fast
 
 i2c_driver.o: i2c_driver.c.o
@@ -142,7 +142,7 @@ i2c_driver.o: i2c_driver.c.o
 
 # target to build an object file
 i2c_driver.c.o:
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f src/i2c_driver/CMakeFiles/i2c_driver.dir/build.make src/i2c_driver/CMakeFiles/i2c_driver.dir/i2c_driver.c.o
+	cd /home/payload/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f src/i2c_driver/CMakeFiles/i2c_driver.dir/build.make src/i2c_driver/CMakeFiles/i2c_driver.dir/i2c_driver.c.o
 .PHONY : i2c_driver.c.o
 
 i2c_driver.i: i2c_driver.c.i
@@ -150,7 +150,7 @@ i2c_driver.i: i2c_driver.c.i
 
 # target to preprocess a source file
 i2c_driver.c.i:
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f src/i2c_driver/CMakeFiles/i2c_driver.dir/build.make src/i2c_driver/CMakeFiles/i2c_driver.dir/i2c_driver.c.i
+	cd /home/payload/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f src/i2c_driver/CMakeFiles/i2c_driver.dir/build.make src/i2c_driver/CMakeFiles/i2c_driver.dir/i2c_driver.c.i
 .PHONY : i2c_driver.c.i
 
 i2c_driver.s: i2c_driver.c.s
@@ -158,7 +158,7 @@ i2c_driver.s: i2c_driver.c.s
 
 # target to generate assembly for a file
 i2c_driver.c.s:
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f src/i2c_driver/CMakeFiles/i2c_driver.dir/build.make src/i2c_driver/CMakeFiles/i2c_driver.dir/i2c_driver.c.s
+	cd /home/payload/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f src/i2c_driver/CMakeFiles/i2c_driver.dir/build.make src/i2c_driver/CMakeFiles/i2c_driver.dir/i2c_driver.c.s
 .PHONY : i2c_driver.c.s
 
 # Help Target
@@ -185,6 +185,6 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
+	cd /home/payload/subscale_26_27/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

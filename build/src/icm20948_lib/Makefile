@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/rocketpayload/subscale/subscale_26_27
+CMAKE_SOURCE_DIR = /home/payload/subscale_26_27
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/rocketpayload/subscale/subscale_26_27/build
+CMAKE_BINARY_DIR = /home/payload/subscale_26_27/build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -87,21 +87,21 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(CMAKE_COMMAND) -E cmake_progress_start /home/rocketpayload/subscale/subscale_26_27/build/CMakeFiles /home/rocketpayload/subscale/subscale_26_27/build/src/icm20948_lib//CMakeFiles/progress.marks
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/icm20948_lib/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/rocketpayload/subscale/subscale_26_27/build/CMakeFiles 0
+	cd /home/payload/subscale_26_27/build && $(CMAKE_COMMAND) -E cmake_progress_start /home/payload/subscale_26_27/build/CMakeFiles /home/payload/subscale_26_27/build/src/icm20948_lib//CMakeFiles/progress.marks
+	cd /home/payload/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/icm20948_lib/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/payload/subscale_26_27/build/CMakeFiles 0
 .PHONY : all
 
 # The main codegen target
 codegen: cmake_check_build_system
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(CMAKE_COMMAND) -E cmake_progress_start /home/rocketpayload/subscale/subscale_26_27/build/CMakeFiles /home/rocketpayload/subscale/subscale_26_27/build/src/icm20948_lib//CMakeFiles/progress.marks
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/icm20948_lib/codegen
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/rocketpayload/subscale/subscale_26_27/build/CMakeFiles 0
+	cd /home/payload/subscale_26_27/build && $(CMAKE_COMMAND) -E cmake_progress_start /home/payload/subscale_26_27/build/CMakeFiles /home/payload/subscale_26_27/build/src/icm20948_lib//CMakeFiles/progress.marks
+	cd /home/payload/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/icm20948_lib/codegen
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/payload/subscale_26_27/build/CMakeFiles 0
 .PHONY : codegen
 
 # The main clean target
 clean:
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/icm20948_lib/clean
+	cd /home/payload/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/icm20948_lib/clean
 .PHONY : clean
 
 # The main clean target
@@ -110,22 +110,22 @@ clean/fast: clean
 
 # Prepare targets for installation.
 preinstall: all
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/icm20948_lib/preinstall
+	cd /home/payload/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/icm20948_lib/preinstall
 .PHONY : preinstall
 
 # Prepare targets for installation.
 preinstall/fast:
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/icm20948_lib/preinstall
+	cd /home/payload/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/icm20948_lib/preinstall
 .PHONY : preinstall/fast
 
 # clear depends
 depend:
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
+	cd /home/payload/subscale_26_27/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
 # Convenience name for target.
 src/icm20948_lib/CMakeFiles/icm20948_lib.dir/rule:
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/icm20948_lib/CMakeFiles/icm20948_lib.dir/rule
+	cd /home/payload/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/icm20948_lib/CMakeFiles/icm20948_lib.dir/rule
 .PHONY : src/icm20948_lib/CMakeFiles/icm20948_lib.dir/rule
 
 # Convenience name for target.
@@ -134,7 +134,7 @@ icm20948_lib: src/icm20948_lib/CMakeFiles/icm20948_lib.dir/rule
 
 # fast build rule for target.
 icm20948_lib/fast:
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f src/icm20948_lib/CMakeFiles/icm20948_lib.dir/build.make src/icm20948_lib/CMakeFiles/icm20948_lib.dir/build
+	cd /home/payload/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f src/icm20948_lib/CMakeFiles/icm20948_lib.dir/build.make src/icm20948_lib/CMakeFiles/icm20948_lib.dir/build
 .PHONY : icm20948_lib/fast
 
 icm20948_lib.o: icm20948_lib.c.o
@@ -142,7 +142,7 @@ icm20948_lib.o: icm20948_lib.c.o
 
 # target to build an object file
 icm20948_lib.c.o:
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f src/icm20948_lib/CMakeFiles/icm20948_lib.dir/build.make src/icm20948_lib/CMakeFiles/icm20948_lib.dir/icm20948_lib.c.o
+	cd /home/payload/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f src/icm20948_lib/CMakeFiles/icm20948_lib.dir/build.make src/icm20948_lib/CMakeFiles/icm20948_lib.dir/icm20948_lib.c.o
 .PHONY : icm20948_lib.c.o
 
 icm20948_lib.i: icm20948_lib.c.i
@@ -150,7 +150,7 @@ icm20948_lib.i: icm20948_lib.c.i
 
 # target to preprocess a source file
 icm20948_lib.c.i:
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f src/icm20948_lib/CMakeFiles/icm20948_lib.dir/build.make src/icm20948_lib/CMakeFiles/icm20948_lib.dir/icm20948_lib.c.i
+	cd /home/payload/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f src/icm20948_lib/CMakeFiles/icm20948_lib.dir/build.make src/icm20948_lib/CMakeFiles/icm20948_lib.dir/icm20948_lib.c.i
 .PHONY : icm20948_lib.c.i
 
 icm20948_lib.s: icm20948_lib.c.s
@@ -158,7 +158,7 @@ icm20948_lib.s: icm20948_lib.c.s
 
 # target to generate assembly for a file
 icm20948_lib.c.s:
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f src/icm20948_lib/CMakeFiles/icm20948_lib.dir/build.make src/icm20948_lib/CMakeFiles/icm20948_lib.dir/icm20948_lib.c.s
+	cd /home/payload/subscale_26_27/build && $(MAKE) $(MAKESILENT) -f src/icm20948_lib/CMakeFiles/icm20948_lib.dir/build.make src/icm20948_lib/CMakeFiles/icm20948_lib.dir/icm20948_lib.c.s
 .PHONY : icm20948_lib.c.s
 
 # Help Target
@@ -185,6 +185,6 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
+	cd /home/payload/subscale_26_27/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

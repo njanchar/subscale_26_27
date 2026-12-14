@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/rocketpayload/subscale/subscale_26_27
+CMAKE_SOURCE_DIR = /home/payload/subscale_26_27
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/rocketpayload/subscale/subscale_26_27/build
+CMAKE_BINARY_DIR = /home/payload/subscale_26_27/build
 
 # Include any dependencies generated for this target.
 include src/bmp581_lib/CMakeFiles/bmp581_lib.dir/depend.make
@@ -73,18 +73,18 @@ src/bmp581_lib/CMakeFiles/bmp581_lib.dir/codegen:
 .PHONY : src/bmp581_lib/CMakeFiles/bmp581_lib.dir/codegen
 
 src/bmp581_lib/CMakeFiles/bmp581_lib.dir/bmp581_lib.c.o: src/bmp581_lib/CMakeFiles/bmp581_lib.dir/flags.make
-src/bmp581_lib/CMakeFiles/bmp581_lib.dir/bmp581_lib.c.o: /home/rocketpayload/subscale/subscale_26_27/src/bmp581_lib/bmp581_lib.c
+src/bmp581_lib/CMakeFiles/bmp581_lib.dir/bmp581_lib.c.o: /home/payload/subscale_26_27/src/bmp581_lib/bmp581_lib.c
 src/bmp581_lib/CMakeFiles/bmp581_lib.dir/bmp581_lib.c.o: src/bmp581_lib/CMakeFiles/bmp581_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/rocketpayload/subscale/subscale_26_27/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object src/bmp581_lib/CMakeFiles/bmp581_lib.dir/bmp581_lib.c.o"
-	cd /home/rocketpayload/subscale/subscale_26_27/build/src/bmp581_lib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT src/bmp581_lib/CMakeFiles/bmp581_lib.dir/bmp581_lib.c.o -MF CMakeFiles/bmp581_lib.dir/bmp581_lib.c.o.d -o CMakeFiles/bmp581_lib.dir/bmp581_lib.c.o -c /home/rocketpayload/subscale/subscale_26_27/src/bmp581_lib/bmp581_lib.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/payload/subscale_26_27/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object src/bmp581_lib/CMakeFiles/bmp581_lib.dir/bmp581_lib.c.o"
+	cd /home/payload/subscale_26_27/build/src/bmp581_lib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT src/bmp581_lib/CMakeFiles/bmp581_lib.dir/bmp581_lib.c.o -MF CMakeFiles/bmp581_lib.dir/bmp581_lib.c.o.d -o CMakeFiles/bmp581_lib.dir/bmp581_lib.c.o -c /home/payload/subscale_26_27/src/bmp581_lib/bmp581_lib.c
 
 src/bmp581_lib/CMakeFiles/bmp581_lib.dir/bmp581_lib.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/bmp581_lib.dir/bmp581_lib.c.i"
-	cd /home/rocketpayload/subscale/subscale_26_27/build/src/bmp581_lib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/rocketpayload/subscale/subscale_26_27/src/bmp581_lib/bmp581_lib.c > CMakeFiles/bmp581_lib.dir/bmp581_lib.c.i
+	cd /home/payload/subscale_26_27/build/src/bmp581_lib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/payload/subscale_26_27/src/bmp581_lib/bmp581_lib.c > CMakeFiles/bmp581_lib.dir/bmp581_lib.c.i
 
 src/bmp581_lib/CMakeFiles/bmp581_lib.dir/bmp581_lib.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/bmp581_lib.dir/bmp581_lib.c.s"
-	cd /home/rocketpayload/subscale/subscale_26_27/build/src/bmp581_lib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/rocketpayload/subscale/subscale_26_27/src/bmp581_lib/bmp581_lib.c -o CMakeFiles/bmp581_lib.dir/bmp581_lib.c.s
+	cd /home/payload/subscale_26_27/build/src/bmp581_lib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/payload/subscale_26_27/src/bmp581_lib/bmp581_lib.c -o CMakeFiles/bmp581_lib.dir/bmp581_lib.c.s
 
 # Object files for target bmp581_lib
 bmp581_lib_OBJECTS = \
@@ -96,19 +96,19 @@ bmp581_lib_EXTERNAL_OBJECTS =
 src/bmp581_lib/libbmp581_lib.a: src/bmp581_lib/CMakeFiles/bmp581_lib.dir/bmp581_lib.c.o
 src/bmp581_lib/libbmp581_lib.a: src/bmp581_lib/CMakeFiles/bmp581_lib.dir/build.make
 src/bmp581_lib/libbmp581_lib.a: src/bmp581_lib/CMakeFiles/bmp581_lib.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/rocketpayload/subscale/subscale_26_27/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking C static library libbmp581_lib.a"
-	cd /home/rocketpayload/subscale/subscale_26_27/build/src/bmp581_lib && $(CMAKE_COMMAND) -P CMakeFiles/bmp581_lib.dir/cmake_clean_target.cmake
-	cd /home/rocketpayload/subscale/subscale_26_27/build/src/bmp581_lib && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/bmp581_lib.dir/link.txt --verbose=$(VERBOSE)
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/payload/subscale_26_27/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking C static library libbmp581_lib.a"
+	cd /home/payload/subscale_26_27/build/src/bmp581_lib && $(CMAKE_COMMAND) -P CMakeFiles/bmp581_lib.dir/cmake_clean_target.cmake
+	cd /home/payload/subscale_26_27/build/src/bmp581_lib && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/bmp581_lib.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
 src/bmp581_lib/CMakeFiles/bmp581_lib.dir/build: src/bmp581_lib/libbmp581_lib.a
 .PHONY : src/bmp581_lib/CMakeFiles/bmp581_lib.dir/build
 
 src/bmp581_lib/CMakeFiles/bmp581_lib.dir/clean:
-	cd /home/rocketpayload/subscale/subscale_26_27/build/src/bmp581_lib && $(CMAKE_COMMAND) -P CMakeFiles/bmp581_lib.dir/cmake_clean.cmake
+	cd /home/payload/subscale_26_27/build/src/bmp581_lib && $(CMAKE_COMMAND) -P CMakeFiles/bmp581_lib.dir/cmake_clean.cmake
 .PHONY : src/bmp581_lib/CMakeFiles/bmp581_lib.dir/clean
 
 src/bmp581_lib/CMakeFiles/bmp581_lib.dir/depend:
-	cd /home/rocketpayload/subscale/subscale_26_27/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/rocketpayload/subscale/subscale_26_27 /home/rocketpayload/subscale/subscale_26_27/src/bmp581_lib /home/rocketpayload/subscale/subscale_26_27/build /home/rocketpayload/subscale/subscale_26_27/build/src/bmp581_lib /home/rocketpayload/subscale/subscale_26_27/build/src/bmp581_lib/CMakeFiles/bmp581_lib.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/payload/subscale_26_27/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/payload/subscale_26_27 /home/payload/subscale_26_27/src/bmp581_lib /home/payload/subscale_26_27/build /home/payload/subscale_26_27/build/src/bmp581_lib /home/payload/subscale_26_27/build/src/bmp581_lib/CMakeFiles/bmp581_lib.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : src/bmp581_lib/CMakeFiles/bmp581_lib.dir/depend
 

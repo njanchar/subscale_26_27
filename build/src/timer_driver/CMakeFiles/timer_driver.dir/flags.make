@@ -4,7 +4,7 @@
 # compile C with /usr/bin/cc
 C_DEFINES = 
 
-C_INCLUDES = -I/home/rocketpayload/subscale/subscale_26_27/src/timer_driver/include
+C_INCLUDES = -I/home/payload/subscale_26_27/src/timer_driver/include
 
 C_FLAGS = 
 

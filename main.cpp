@@ -29,7 +29,10 @@ int main(void)
 
 
 
-
+    while(1)
+    {
+            // looping code goes here
+    }
 
 }
 

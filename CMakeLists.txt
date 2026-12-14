@@ -12,7 +12,7 @@ add_subdirectory(src/LSM6DSOX)
 add_subdirectory(test)
 add_subdirectory(src/timer_driver)
 
-add_executable(subscale main2.cpp)
+add_executable(subscale main.cpp)
 
 target_link_libraries(subscale PRIVATE i2c_driver)
 target_link_libraries(subscale PRIVATE icm20948_lib)

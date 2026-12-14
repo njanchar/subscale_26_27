@@ -4,7 +4,7 @@
 # compile C with /usr/bin/cc
 C_DEFINES = 
 
-C_INCLUDES = -I/home/rocketpayload/subscale/subscale_26_27/src/bmp581_lib/include -I/home/rocketpayload/subscale/subscale_26_27/src/i2c_driver/include
+C_INCLUDES = -I/home/payload/subscale_26_27/src/bmp581_lib/include -I/home/payload/subscale_26_27/src/i2c_driver/include
 
 C_FLAGS = 
 

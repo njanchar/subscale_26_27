@@ -1,6 +1,6 @@
 test/CMakeFiles/icm_test.dir/icm_test.c.o: \
- /home/rocketpayload/subscale/subscale_26_27/test/icm_test.c \
- /usr/include/stdc-predef.h /usr/include/stdio.h \
+ /home/payload/subscale_26_27/test/icm_test.c /usr/include/stdc-predef.h \
+ /usr/include/stdio.h \
  /usr/include/aarch64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \
  /usr/include/aarch64-linux-gnu/bits/wordsize.h \
@@ -38,7 +38,7 @@ test/CMakeFiles/icm_test.dir/icm_test.c.o: \
  /usr/include/aarch64-linux-gnu/bits/types/clockid_t.h \
  /usr/include/aarch64-linux-gnu/bits/types/timer_t.h \
  /usr/include/aarch64-linux-gnu/bits/types/struct_itimerspec.h \
- /home/rocketpayload/subscale/subscale_26_27/src/i2c_driver/include/i2c_driver.h \
+ /home/payload/subscale_26_27/src/i2c_driver/include/i2c_driver.h \
  /usr/lib/gcc/aarch64-linux-gnu/14/include/stdint.h /usr/include/stdint.h \
  /usr/include/aarch64-linux-gnu/bits/wchar.h \
  /usr/include/aarch64-linux-gnu/bits/stdint-intn.h \
@@ -62,4 +62,4 @@ test/CMakeFiles/icm_test.dir/icm_test.c.o: \
  /usr/include/asm-generic/bitsperlong.h /usr/include/linux/posix_types.h \
  /usr/include/linux/stddef.h /usr/lib/linux/uapi/arm64/asm/posix_types.h \
  /usr/include/asm-generic/posix_types.h /usr/include/string.h \
- /home/rocketpayload/subscale/subscale_26_27/src/icm20948_lib/include/icm20948_lib.h
+ /home/payload/subscale_26_27/src/icm20948_lib/include/icm20948_lib.h

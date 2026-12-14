@@ -1,4 +1,4 @@
-# Install script for directory: /home/rocketpayload/subscale/subscale_26_27/src/icm20948_lib
+# Install script for directory: /home/payload/subscale_26_27/src/icm20948_lib
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -45,6 +45,6 @@ endif()
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "/home/rocketpayload/subscale/subscale_26_27/build/src/icm20948_lib/install_local_manifest.txt"
+  file(WRITE "/home/payload/subscale_26_27/build/src/icm20948_lib/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

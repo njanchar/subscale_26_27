@@ -1,7 +1,7 @@
 src/i2c_driver/CMakeFiles/i2c_driver.dir/i2c_driver.c.o: \
- /home/rocketpayload/subscale/subscale_26_27/src/i2c_driver/i2c_driver.c \
+ /home/payload/subscale_26_27/src/i2c_driver/i2c_driver.c \
  /usr/include/stdc-predef.h \
- /home/rocketpayload/subscale/subscale_26_27/src/i2c_driver/include/i2c_driver.h \
+ /home/payload/subscale_26_27/src/i2c_driver/include/i2c_driver.h \
  /usr/include/stdio.h \
  /usr/include/aarch64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \
