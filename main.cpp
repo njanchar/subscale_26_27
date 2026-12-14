@@ -1,6 +1,6 @@
 // STAGES OF TESTING FUNCTIONALITY
 
-// Stage 1: Sensors awake and start
+// Stage 1: Sensors awake and start -> LSM6, BMP, and then ICM
 
 
 // BEGIN CODE ======================================================
@@ -13,25 +13,79 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include <wiringPi.h>
 
 // Include custom libraries ========================================
 #include "config.h"
+#include "i2c_driver.h"
+#include "bmp581_lib.h"
+#include "lsm6dsv16x.h"
 
 // Declare variables ===============================================
 void INThandler(int); // Handler for control C on this script
+bmp581_data_t bmp_data;
+lsm6dsv16x_t imu;
+lsm6dsv16x_data_t lsm_data;
 
 int main(void)
 {
     signal(SIGINT, INThandler); // Init control c behavior
 
+    int i2c1 = i2cInit("/dev/i2c-1");
+    if(i2c1 < 0)
+    {
+        fprintf(stderr, "I2C init failed!\n");
+        return -1;
+    }
+
+    if (bmp581_init(i2c_handle, BMP581_I2C_ADDR) < 0)
+    {
+        fprintf(stderr, "Failed to initialize BMP581 sensor\n");
+        close(i2c1);
+        return -1;
+    }    
+
+    if (lsm6dsv16x_init(&imu, i2c1, LSM6DSV16X_I2C_ADDR) < 0) {
+        fprintf(stderr, "Failed to initialize LSM6DSV16X\n");
+        close(fd);
+        return -1;
+    }
 
 
 
 
 
+
+
+    // LOOP ====================================================
     while(1)
     {
-            // looping code goes here
+        if (bmp581_read_sensor(i2c1, BMP581_I2C_ADDR, &bmp_data) == 0)
+        {
+            printf("Temperature: %.2f °C | Pressure: %.2f Pa (%.2f hPa)\n",
+                   sensor_data.temperature_c,
+                   sensor_data.pressure_pa,
+                   sensor_data.pressure_pa / 100.0f);
+        }
+
+
+        bool xl_ready = false, gy_ready = false;
+
+        // Proceed only if the status read succeeds and both sensors have fresh samples
+        if (lsm6dsv16x_data_ready(&imu, &xl_ready, &gy_ready) == 0 && (xl_ready && gy_ready)) 
+        {
+            if (lsm6dsv16x_read_all(&imu, &sample) == 0) 
+            {
+                printf("Accel [g]: X=%+.3f Y=%+.3f Z=%+.3f | "
+                       "Gyro [dps]: X=%+.2f Y=%+.2f Z=%+.2f\n",
+                       sample.accel_g[0], sample.accel_g[1], sample.accel_g[2],
+                       sample.gyro_dps[0], sample.gyro_dps[1], sample.gyro_dps[2]);
+            }
+        }
+
+        
+
+        usleep(1000000); // Sleep for one second
     }
 
 }
@@ -41,6 +95,7 @@ void  INThandler(int sig)
 {
     // PUT THINGS TO BE SHUT DOWN HERE
     (void)sig; // Get the compiler to shut up about about unused parameter
+    close(i2c1); // close access to i2c port
     printf("Shutting down");
     exit(0);
 }
