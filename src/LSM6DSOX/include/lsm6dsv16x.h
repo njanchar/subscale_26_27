@@ -40,7 +40,7 @@
  * At reset, the sensor defaults to +/- 2g full-scale for the accelerometer and
  * +/- 125 degrees/sec full-scale for the gyroscope.
  */
-#define LSM6DSV16X_XL_SENSITIVITY_2G    0.000488f  // 0.061 mg per raw LSB, 0.488 mg/LSB for 16g
+#define LSM6DSV16X_XL_SENSITIVITY_16G    0.000488f  // 0.061 mg per raw LSB, 0.488 mg/LSB for 16g
 #define LSM6DSV16X_GY_SENSITIVITY_125DPS 0.004375f // 4.375 mdps per raw LSB
 
 /*

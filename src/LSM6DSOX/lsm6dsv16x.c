@@ -15,7 +15,7 @@
 
 #define STATUS_XLDA_MASK        0x01  // Bit 0 (0000 0001): Accelerometer data available
 #define STATUS_GDA_MASK         0x02  // Bit 1 (0000 0010): Gyroscope data available
-#define ACCEL_16_G				0x02
+#define ACCEL_16_G				0x03 // 0000 0011 to set acceleration to 16g
 
 /*
  * Reconstructs a signed 16-bit integer from two consecutive 8-bit registers
@@ -163,9 +163,9 @@ int lsm6dsv16x_read_accel(lsm6dsv16x_t *dev, float accel_g[3])
     }
 
     // Reconstruct signed 16-bit integers and scale by factory g/LSB factor
-    accel_g[0] = (float)bytes_to_int16(buf[0], buf[1])* LSM6DSV16X_XL_SENSITIVITY_2G;
-    accel_g[1] = (float)bytes_to_int16(buf[2], buf[3])* LSM6DSV16X_XL_SENSITIVITY_2G;
-    accel_g[2] = (float)bytes_to_int16(buf[4], buf[5])* LSM6DSV16X_XL_SENSITIVITY_2G;
+    accel_g[0] = (float)bytes_to_int16(buf[0], buf[1])* LSM6DSV16X_XL_SENSITIVITY_16G;
+    accel_g[1] = (float)bytes_to_int16(buf[2], buf[3])* LSM6DSV16X_XL_SENSITIVITY_16G;
+    accel_g[2] = (float)bytes_to_int16(buf[4], buf[5])* LSM6DSV16X_XL_SENSITIVITY_16G;
      
 
     return 0;
@@ -220,9 +220,9 @@ int lsm6dsv16x_read_all(lsm6dsv16x_t *dev, lsm6dsv16x_data_t *data)
     data->gyro_dps[2] = (float)bytes_to_int16(buf[4], buf[5]) * LSM6DSV16X_GY_SENSITIVITY_125DPS;
 
     // Convert accelerometer X, Y, Z linear accelerations (bytes 6..11)
-    data->accel_g[0] = (float)bytes_to_int16(buf[6],  buf[7])* LSM6DSV16X_XL_SENSITIVITY_2G * 9.80665;
-    data->accel_g[1] = (float)bytes_to_int16(buf[8],  buf[9])* LSM6DSV16X_XL_SENSITIVITY_2G * 9.80665;
-    data->accel_g[2] = (float)bytes_to_int16(buf[10], buf[11])* LSM6DSV16X_XL_SENSITIVITY_2G * 9.80665;
+    data->accel_g[0] = (float)bytes_to_int16(buf[6],  buf[7])* LSM6DSV16X_XL_SENSITIVITY_16G * 9.80665;
+    data->accel_g[1] = (float)bytes_to_int16(buf[8],  buf[9])* LSM6DSV16X_XL_SENSITIVITY_16G * 9.80665;
+    data->accel_g[2] = (float)bytes_to_int16(buf[10], buf[11])* LSM6DSV16X_XL_SENSITIVITY_16G * 9.80665;
 
     return 0;
 }
