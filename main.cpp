@@ -22,6 +22,7 @@ extern "C"
 #include "i2c_driver.h"
 #include "bmp581_lib.h"
 #include "lsm6dsv16x.h"
+#include "icm20948_lib.h"
 }
 
 // Declare variables ===============================================
@@ -29,6 +30,8 @@ void INThandler(int); // Handler for control C on this script
 bmp581_data_t bmp_data;
 lsm6dsv16x_t imu;
 lsm6dsv16x_data_t lsm_data;
+icm20948_data_t icm_data;
+icm20948_data_mag_t icm_mag_data;
 int i2c1; // declare i2c handle variable
 
 int main(void)
@@ -51,6 +54,13 @@ int main(void)
 
     if (lsm6dsv16x_init(&imu, i2c1, LSM6DSV16X_I2C_ADDR) < 0) {
         fprintf(stderr, "Failed to initialize LSM6DSV16X\n");
+        close(i2c1);
+        return -1;
+    }
+
+    if (icm20948_init(i2c1, ICM20948_I2C_ADDR_PRIMARY) < 0)
+    {
+        fprintf(stderr, "Failed to initialize ICM-20948 IMU\n");
         close(i2c1);
         return -1;
     }
@@ -87,7 +97,18 @@ int main(void)
             }
         }
 
-        
+        if (icm20948_read_accel_gyro(i2c1, ICM20948_I2C_ADDR_PRIMARY, &icm_data) == 0)
+        {
+            printf("Accel [g]: X=%.2f Y=%.2f Z=%.2f | Gyro [dps]: X=%.2f Y=%.2f Z=%.2f\n",
+                   icm_data.accel_x_g, icm_data.accel_y_g, icm_data.accel_z_g,
+                   icm_data.gyro_x_dps, icm_data.gyro_y_dps, icm_data.gyro_z_dps);
+        }
+        if(icm20948_read_mag(i2c_fd, ICM20948_I2C_ADDR_MAG, &icm_mag_data) == 0)
+        {
+			printf("Magnetometer: X=%.2f Y=%.2f Z=%.2f \n",
+                   icm_mag_data.x_mag, icm_mag_data.y_mag, icm_mag_data.z_mag);
+		}
+
 
         usleep(1000000); // Sleep for one second
     }
