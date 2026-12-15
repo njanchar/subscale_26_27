@@ -82,14 +82,14 @@ int main(void)
         return -1;
     }
 
-    /*
+    
     if (icm20948_init(i2c1, ICM20948_I2C_ADDR_PRIMARY) < 0)
     {
         fprintf(stderr, "Failed to initialize ICM-20948 IMU\n");
         close(i2c1);
         return -1;
     }
-    */
+    
 
     drv8848Init();
 
@@ -105,13 +105,17 @@ int main(void)
     uint64_t startTime = milli(&ts);
 
     cmdMotors(1023, 1, 0, 0);
-    usleep(3000000);
+    while(milli(&ts)-startTime > 3000){}
+    startTime = milli(&ts);
     cmdMotors(1023, 0, 0, 0);
-    usleep(3000000);
+    while(milli(&ts)-startTime > 3000){}
+    startTime = milli(&ts);
     cmdMotors(0, 0, 1023, 0);
-    usleep(3000000);
+    while(milli(&ts)-startTime > 3000){}
+    startTime = milli(&ts);
     cmdMotors(0, 0, 1023, 1);
-    usleep(3000000);
+    while(milli(&ts)-startTime > 3000){}
+    startTime = milli(&ts);
     offMotors();
 
     // LOOP ====================================================
@@ -140,7 +144,7 @@ int main(void)
                        lsm_data.gyro_dps[0], lsm_data.gyro_dps[1], lsm_data.gyro_dps[2]);
             }
         }
-
+        
         if (icm20948_read_accel_gyro(i2c1, ICM20948_I2C_ADDR_PRIMARY, &icm_data) == 0)
         {
             printf("Accel [g]: X=%.2f Y=%.2f Z=%.2f | Gyro [dps]: X=%.2f Y=%.2f Z=%.2f\n",
@@ -152,7 +156,7 @@ int main(void)
 			printf("Magnetometer: X=%.2f Y=%.2f Z=%.2f \n",
                    icm_mag_data.x_mag, icm_mag_data.y_mag, icm_mag_data.z_mag);
 		}
-
+        
 
         usleep(1000000); // Sleep for one second
     }
