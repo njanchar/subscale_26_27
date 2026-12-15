@@ -1,6 +1,8 @@
 // STAGES OF TESTING FUNCTIONALITY
 
 // Stage 1: Sensors awake and start -> LSM6, BMP, and then ICM
+// ICM electronics are fd right now gotta fix that
+// Stage 2: Motor twitch test
 
 
 // BEGIN CODE ======================================================
@@ -23,6 +25,7 @@ extern "C"
 #include "bmp581_lib.h"
 #include "lsm6dsv16x.h"
 #include "icm20948_lib.h"
+#include "drv8848.h"
 }
 
 // Declare variables ===============================================
@@ -34,6 +37,27 @@ icm20948_data_t icm_data;
 icm20948_data_mag_t icm_mag_data;
 int i2c1; // declare i2c handle variable
 
+// Encoder helper stuff, might be best suited in a header
+volatile int count = 0;
+
+void countPulseA() 
+{
+    if (digitalRead(ENCB) != digitalRead(ENCA)) {
+        count++;
+    } else {
+        count--;
+    }
+}
+
+void countPulseB() 
+{
+    if (digitalRead(ENCB) == digitalRead(ENCA)) {
+        count++;
+    } else {
+        count--;
+    }
+}
+
 int main(void)
 {
     signal(SIGINT, INThandler); // Init control c behavior
@@ -44,37 +68,56 @@ int main(void)
         fprintf(stderr, "I2C init failed!\n");
         return -1;
     }
-    /*
+    
     if (bmp581_init(i2c1, BMP581_I2C_ADDR) < 0)
     {
         fprintf(stderr, "Failed to initialize BMP581 sensor\n");
         close(i2c1);
         return -1;
     }    
-    */
+    
     if (lsm6dsv16x_init(&imu, i2c1, LSM6DSV16X_I2C_ADDR) < 0) {
         fprintf(stderr, "Failed to initialize LSM6DSV16X\n");
         close(i2c1);
         return -1;
     }
 
+    /*
     if (icm20948_init(i2c1, ICM20948_I2C_ADDR_PRIMARY) < 0)
     {
         fprintf(stderr, "Failed to initialize ICM-20948 IMU\n");
         close(i2c1);
         return -1;
     }
+    */
 
+    drv8848Init();
 
+    // Run mast forward backward, then run alignment forward backward
 
+    // Set up encoder
+    pinMode(ENCA, INPUT);
+    pinMode(ENCB, INPUT);
+    pullUpDnControl(ENCA, PUD_UP);
+    pullUpDnControl(ENCB, PUD_UP);
+    wiringPiISR(ENCA, INT_EDGE_BOTH, &countPulseA);
+    wiringPiISR(ENCB, INT_EDGE_BOTH, &countPulseB);
+    uint64_t startTime = milli(&ts);
 
-
-
+    cmdMotors(1023, 1, 0, 0);
+    usleep(3000000);
+    cmdMotors(1023, 0, 0, 0);
+    usleep(3000000);
+    cmdMotors(0, 0, 1023, 0);
+    usleep(3000000);
+    cmdMotors(0, 0, 1023, 1);
+    usleep(3000000);
+    offMotors();
 
     // LOOP ====================================================
     while(1)
     {
-        /*
+        
         if (bmp581_read_sensor(i2c1, BMP581_I2C_ADDR, &bmp_data) == 0)
         {
             printf("Temperature: %.2f °C | Pressure: %.2f Pa (%.2f hPa)\n",
@@ -82,7 +125,7 @@ int main(void)
                    bmp_data.pressure_pa,
                    bmp_data.pressure_pa / 100.0f);
         }
-        */
+        
 
         bool xl_ready = false, gy_ready = false;
 
@@ -122,6 +165,7 @@ void  INThandler(int sig)
     // PUT THINGS TO BE SHUT DOWN HERE
     (void)sig; // Get the compiler to shut up about about unused parameter
     close(i2c1); // close access to i2c port
+    offMotors(); // Turn off motors
     printf("Shutting down");
     exit(0);
 }

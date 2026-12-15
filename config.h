@@ -1,5 +1,8 @@
 #ifndef CONFIG_H
 #define CONFIG_H
+// This is where we define some macros and stuff
+#define ENCA 15
+#define ENCB 14
 
 // why not declared as consts? or macros?
 //all motor pin numbers -- not really needed..?
