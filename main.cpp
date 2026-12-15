@@ -95,6 +95,25 @@ int main(void)
 
     drv8848Init();
 
+    pinMode(SERVO_PIN, PWM_OUTPUT);
+    pwmSetMode(PWM_MODE_MS);
+    // Set 50 Hz frequency (use 540 instead of 192 on Raspberry Pi 4)
+    pwmSetClock(192);
+    pwmSetRange(2000);
+    // Servo test
+
+    printf("0 degrees\n");
+    pwmWrite(SERVO_PIN, 50);   // 0.5 ms
+    delay(1000);
+
+    printf("90 degrees\n");
+    pwmWrite(SERVO_PIN, 150);  // 1.5 ms
+    delay(1000);
+
+    printf("180 degrees\n");
+    pwmWrite(SERVO_PIN, 250);  // 2.5 ms
+    delay(1000);
+
     // Run mast forward backward, then run alignment forward backward
 
     // Set up encoder
@@ -119,10 +138,12 @@ int main(void)
     startTime = milli(&ts);
     while(milli(&ts)-startTime < 3000){}
     startTime = milli(&ts);
+    printf("Count: %d", count);
     M2rev(1023);
     printf("M2 reverse\n");
     while(milli(&ts)-startTime < 3000){}
     startTime = milli(&ts);
+    printf("Count: %d", count);
     M1off();
     M2off();
     offMotors();

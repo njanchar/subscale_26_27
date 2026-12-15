@@ -3,6 +3,7 @@
 // This is where we define some macros and stuff
 #define ENCA 15
 #define ENCB 14
+#define SERVO_PIN 18
 
 // why not declared as consts? or macros?
 //all motor pin numbers -- not really needed..?
