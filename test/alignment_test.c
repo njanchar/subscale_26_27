@@ -45,7 +45,7 @@ int main()
         }
         else
         {
-            cmdMotors(1023, 1, 0, 0);
+            //cmdMotors(1023, 1, 0, 0);
         }
 
         // Sleep 10 ms (10,000 us) to yield the CPU and avoid excessive I2C bus polling

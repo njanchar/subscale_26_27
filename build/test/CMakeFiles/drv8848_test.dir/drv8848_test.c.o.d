@@ -2,7 +2,6 @@ test/CMakeFiles/drv8848_test.dir/drv8848_test.c.o: \
  /home/payload/subscale_26_27/test/drv8848_test.c \
  /usr/include/stdc-predef.h \
  /home/payload/subscale_26_27/src/drv8848/include/drv8848.h \
- /usr/lib/gcc/aarch64-linux-gnu/14/include/stdbool.h \
  /home/payload/subscale_26_27/src/timer_driver/include/timer_driver.h \
  /usr/include/stdio.h \
  /usr/include/aarch64-linux-gnu/bits/libc-header-start.h \
@@ -45,4 +44,5 @@ test/CMakeFiles/drv8848_test.dir/drv8848_test.c.o: \
  /usr/include/aarch64-linux-gnu/bits/types/struct_itimerspec.h \
  /usr/include/aarch64-linux-gnu/bits/types/locale_t.h \
  /usr/include/aarch64-linux-gnu/bits/types/__locale_t.h \
- /usr/include/wiringPi.h
+ /usr/include/wiringPi.h \
+ /usr/lib/gcc/aarch64-linux-gnu/14/include/stdbool.h

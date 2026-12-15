@@ -2,7 +2,7 @@ src/drv8848/CMakeFiles/drv8848.dir/drv8848.c.o: \
  /home/payload/subscale_26_27/src/drv8848/drv8848.c \
  /usr/include/stdc-predef.h \
  /home/payload/subscale_26_27/src/drv8848/include/drv8848.h \
- /usr/lib/gcc/aarch64-linux-gnu/14/include/stdbool.h /usr/include/stdio.h \
+ /usr/include/stdio.h \
  /usr/include/aarch64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \
  /usr/include/aarch64-linux-gnu/bits/wordsize.h \
@@ -78,4 +78,5 @@ src/drv8848/CMakeFiles/drv8848.dir/drv8848.c.o: \
  /usr/include/asm-generic/bitsperlong.h /usr/include/linux/posix_types.h \
  /usr/include/linux/stddef.h /usr/lib/linux/uapi/arm64/asm/posix_types.h \
  /usr/include/asm-generic/posix_types.h /usr/include/wiringPi.h \
+ /usr/lib/gcc/aarch64-linux-gnu/14/include/stdbool.h \
  /usr/include/softPwm.h

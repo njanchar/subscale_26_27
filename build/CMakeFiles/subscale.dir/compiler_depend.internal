@@ -6,8 +6,10 @@ CMakeFiles/subscale.dir/main.cpp.o
  /home/payload/subscale_26_27/config.h
  /home/payload/subscale_26_27/src/LSM6DSOX/include/lsm6dsv16x.h
  /home/payload/subscale_26_27/src/bmp581_lib/include/bmp581_lib.h
+ /home/payload/subscale_26_27/src/drv8848/include/drv8848.h
  /home/payload/subscale_26_27/src/i2c_driver/include/i2c_driver.h
  /home/payload/subscale_26_27/src/icm20948_lib/include/icm20948_lib.h
+ /home/payload/subscale_26_27/src/timer_driver/include/timer_driver.h
  /usr/include/aarch64-linux-gnu/bits/atomic_wide_counter.h
  /usr/include/aarch64-linux-gnu/bits/byteswap.h
  /usr/include/aarch64-linux-gnu/bits/cloexec.h
@@ -67,8 +69,10 @@ CMakeFiles/subscale.dir/main.cpp.o
  /usr/include/aarch64-linux-gnu/bits/struct_rwlock.h
  /usr/include/aarch64-linux-gnu/bits/struct_stat.h
  /usr/include/aarch64-linux-gnu/bits/thread-shared-types.h
+ /usr/include/aarch64-linux-gnu/bits/time.h
  /usr/include/aarch64-linux-gnu/bits/time64.h
  /usr/include/aarch64-linux-gnu/bits/timesize.h
+ /usr/include/aarch64-linux-gnu/bits/timex.h
  /usr/include/aarch64-linux-gnu/bits/types.h
  /usr/include/aarch64-linux-gnu/bits/types/FILE.h
  /usr/include/aarch64-linux-gnu/bits/types/__FILE.h
@@ -91,9 +95,11 @@ CMakeFiles/subscale.dir/main.cpp.o
  /usr/include/aarch64-linux-gnu/bits/types/stack_t.h
  /usr/include/aarch64-linux-gnu/bits/types/struct_FILE.h
  /usr/include/aarch64-linux-gnu/bits/types/struct_iovec.h
+ /usr/include/aarch64-linux-gnu/bits/types/struct_itimerspec.h
  /usr/include/aarch64-linux-gnu/bits/types/struct_sigstack.h
  /usr/include/aarch64-linux-gnu/bits/types/struct_timespec.h
  /usr/include/aarch64-linux-gnu/bits/types/struct_timeval.h
+ /usr/include/aarch64-linux-gnu/bits/types/struct_tm.h
  /usr/include/aarch64-linux-gnu/bits/types/time_t.h
  /usr/include/aarch64-linux-gnu/bits/types/timer_t.h
  /usr/include/aarch64-linux-gnu/bits/typesizes.h
@@ -195,6 +201,7 @@ CMakeFiles/subscale.dir/main.cpp.o
  /usr/include/stdlib.h
  /usr/include/string.h
  /usr/include/strings.h
+ /usr/include/time.h
  /usr/include/unistd.h
  /usr/include/wiringPi.h
  /usr/lib/gcc/aarch64-linux-gnu/14/include/stdarg.h
@@ -212,6 +219,7 @@ CMakeFiles/subscale.dir/main.cpp.o
 
 subscale
  /lib/aarch64-linux-gnu/libc.so.6
+ /lib/aarch64-linux-gnu/libcrypt.so.1
  /lib/aarch64-linux-gnu/libm.so.6
  /lib/aarch64-linux-gnu/libmvec.so.1
  /lib/ld-linux-aarch64.so.1

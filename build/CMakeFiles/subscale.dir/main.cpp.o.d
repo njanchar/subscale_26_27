@@ -174,4 +174,10 @@ CMakeFiles/subscale.dir/main.cpp.o: /home/payload/subscale_26_27/main.cpp \
  /usr/include/c++/14/tr1/poly_laguerre.tcc \
  /usr/include/c++/14/tr1/riemann_zeta.tcc \
  /home/payload/subscale_26_27/src/LSM6DSOX/include/lsm6dsv16x.h \
- /home/payload/subscale_26_27/src/icm20948_lib/include/icm20948_lib.h
+ /home/payload/subscale_26_27/src/icm20948_lib/include/icm20948_lib.h \
+ /home/payload/subscale_26_27/src/timer_driver/include/timer_driver.h \
+ /usr/include/time.h /usr/include/aarch64-linux-gnu/bits/time.h \
+ /usr/include/aarch64-linux-gnu/bits/timex.h \
+ /usr/include/aarch64-linux-gnu/bits/types/struct_tm.h \
+ /usr/include/aarch64-linux-gnu/bits/types/struct_itimerspec.h \
+ /home/payload/subscale_26_27/src/drv8848/include/drv8848.h

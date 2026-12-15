@@ -25,6 +25,7 @@ extern "C"
 #include "bmp581_lib.h"
 #include "lsm6dsv16x.h"
 #include "icm20948_lib.h"
+#include "timer_driver.h"
 #include "drv8848.h"
 }
 
@@ -36,6 +37,7 @@ lsm6dsv16x_data_t lsm_data;
 icm20948_data_t icm_data;
 icm20948_data_mag_t icm_mag_data;
 int i2c1; // declare i2c handle variable
+struct timespec ts;
 
 // Encoder helper stuff, might be best suited in a header
 volatile int count = 0;
@@ -105,24 +107,26 @@ int main(void)
     uint64_t startTime = milli(&ts);
 
     M1fwd(1023);
-    printf("M1 forward");
-    while(milli(&ts)-startTime > 3000){}
+    printf("M1 forward\n");
+    while(milli(&ts)-startTime < 3000){}
     startTime = milli(&ts);
     M1rev(1023);
-    printf("M1 reverse");
-    while(milli(&ts)-startTime > 3000){}
+    printf("M1 reverse\n");
+    while(milli(&ts)-startTime < 3000){}
     M1off();
     M2fwd(1023);
-    printf("M2 forward");
-    while(milli(&ts)-startTime > 3000){}
+    printf("M2 forward\n");
+    startTime = milli(&ts);
+    while(milli(&ts)-startTime < 3000){}
     startTime = milli(&ts);
     M2rev(1023);
-    printf("M2 reverse");
-    while(milli(&ts)-startTime > 3000){}
+    printf("M2 reverse\n");
+    while(milli(&ts)-startTime < 3000){}
     startTime = milli(&ts);
     M1off();
     M2off();
-
+    offMotors();
+    
     // LOOP ====================================================
     while(1)
     {
