@@ -7,6 +7,7 @@ CMakeFiles/subscale.dir/main.cpp.o
  /home/payload/subscale_26_27/src/LSM6DSOX/include/lsm6dsv16x.h
  /home/payload/subscale_26_27/src/bmp581_lib/include/bmp581_lib.h
  /home/payload/subscale_26_27/src/i2c_driver/include/i2c_driver.h
+ /home/payload/subscale_26_27/src/icm20948_lib/include/icm20948_lib.h
  /usr/include/aarch64-linux-gnu/bits/atomic_wide_counter.h
  /usr/include/aarch64-linux-gnu/bits/byteswap.h
  /usr/include/aarch64-linux-gnu/bits/cloexec.h

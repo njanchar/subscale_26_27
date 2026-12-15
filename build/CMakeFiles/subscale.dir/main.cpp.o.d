@@ -173,4 +173,5 @@ CMakeFiles/subscale.dir/main.cpp.o: /home/payload/subscale_26_27/main.cpp \
  /usr/include/c++/14/tr1/poly_hermite.tcc \
  /usr/include/c++/14/tr1/poly_laguerre.tcc \
  /usr/include/c++/14/tr1/riemann_zeta.tcc \
- /home/payload/subscale_26_27/src/LSM6DSOX/include/lsm6dsv16x.h
+ /home/payload/subscale_26_27/src/LSM6DSOX/include/lsm6dsv16x.h \
+ /home/payload/subscale_26_27/src/icm20948_lib/include/icm20948_lib.h

@@ -44,14 +44,14 @@ int main(void)
         fprintf(stderr, "I2C init failed!\n");
         return -1;
     }
-
+    /*
     if (bmp581_init(i2c1, BMP581_I2C_ADDR) < 0)
     {
         fprintf(stderr, "Failed to initialize BMP581 sensor\n");
         close(i2c1);
         return -1;
     }    
-
+    */
     if (lsm6dsv16x_init(&imu, i2c1, LSM6DSV16X_I2C_ADDR) < 0) {
         fprintf(stderr, "Failed to initialize LSM6DSV16X\n");
         close(i2c1);
@@ -74,6 +74,7 @@ int main(void)
     // LOOP ====================================================
     while(1)
     {
+        /*
         if (bmp581_read_sensor(i2c1, BMP581_I2C_ADDR, &bmp_data) == 0)
         {
             printf("Temperature: %.2f °C | Pressure: %.2f Pa (%.2f hPa)\n",
@@ -81,7 +82,7 @@ int main(void)
                    bmp_data.pressure_pa,
                    bmp_data.pressure_pa / 100.0f);
         }
-
+        */
 
         bool xl_ready = false, gy_ready = false;
 
@@ -103,7 +104,7 @@ int main(void)
                    icm_data.accel_x_g, icm_data.accel_y_g, icm_data.accel_z_g,
                    icm_data.gyro_x_dps, icm_data.gyro_y_dps, icm_data.gyro_z_dps);
         }
-        if(icm20948_read_mag(i2c_fd, ICM20948_I2C_ADDR_MAG, &icm_mag_data) == 0)
+        if(icm20948_read_mag(i2c1, ICM20948_I2C_ADDR_MAG, &icm_mag_data) == 0)
         {
 			printf("Magnetometer: X=%.2f Y=%.2f Z=%.2f \n",
                    icm_mag_data.x_mag, icm_mag_data.y_mag, icm_mag_data.z_mag);
