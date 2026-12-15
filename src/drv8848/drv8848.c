@@ -16,6 +16,7 @@
 #define BIN1 17          //physical 11        bcm 17
 #define BIN2 27         //physical 13         bcm 27
 
+// HOTFIX: BIN1 = pwm, BIN2 = dir
 #define RANGE 1023 // maximum pwm value, sets resolution
 
 
@@ -24,10 +25,11 @@ void drv8848Init()
     wiringPiSetupGpio();
     pinMode(NFAULT, INPUT);
     pinMode(NSLEEP, OUTPUT);
+    pinMode(BIN2, OUTPUT);
     softPwmCreate(AIN1, 0, RANGE);
     softPwmCreate(AIN2, 0, RANGE);
     softPwmCreate(BIN1, 0, RANGE);
-    softPwmCreate(BIN2, 0, RANGE);
+    // softPwmCreate(BIN2, 0, RANGE);
     
     digitalWrite(NSLEEP, HIGH);
     
@@ -60,25 +62,25 @@ void M1off()
 void M2fwd(int cmd)
 {
     softPwmWrite(BIN1, cmd);
-    softPwmWrite(BIN2, 0);
+    digitalWrite(BIN2, 0)
 }
 
 void M2rev(int cmd)
 {
-    softPwmWrite(BIN2, cmd);
-    softPwmWrite(BIN1, 0);
+    softPwmWrite(BIN1, cmd);
+    digitalWrite(BIN2, 1);
 }
 
 void M2brake()
 {
-    softPwmWrite(BIN1, 1023);
-    softPwmWrite(BIN2, 1023);
+    softPwmWrite(BIN1, 0);
+    digitalWrite(BIN2, 0);
 }
 
 void M2off()
 {
     softPwmWrite(BIN1, 0);
-    softPwmWrite(BIN2, 0);
+    digitalWrite(BIN2, 0);
 }
 
 
