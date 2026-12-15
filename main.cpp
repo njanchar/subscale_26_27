@@ -104,19 +104,24 @@ int main(void)
     wiringPiISR(ENCB, INT_EDGE_BOTH, &countPulseB);
     uint64_t startTime = milli(&ts);
 
-    cmdMotors(1023, 1, 0, 0);
+    M1fwd(1023);
+    printf("M1 forward");
     while(milli(&ts)-startTime > 3000){}
     startTime = milli(&ts);
-    cmdMotors(1023, 0, 0, 0);
+    M1rev(1023);
+    printf("M1 reverse");
+    while(milli(&ts)-startTime > 3000){}
+    M1off();
+    M2fwd(1023);
+    printf("M2 forward");
     while(milli(&ts)-startTime > 3000){}
     startTime = milli(&ts);
-    cmdMotors(0, 0, 1023, 0);
+    M2rev(1023);
+    printf("M2 reverse");
     while(milli(&ts)-startTime > 3000){}
     startTime = milli(&ts);
-    cmdMotors(0, 0, 1023, 1);
-    while(milli(&ts)-startTime > 3000){}
-    startTime = milli(&ts);
-    offMotors();
+    M1off();
+    M2off();
 
     // LOOP ====================================================
     while(1)

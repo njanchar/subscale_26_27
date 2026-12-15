@@ -33,6 +33,56 @@ void drv8848Init()
     
 }
 
+void M1fwd(int cmd)
+{
+    softPwmWrite(AIN1, cmd);
+    digitalWrite(AIN2, 0);
+}
+
+void M1rev(int cmd)
+{
+    softPwmWrite(AIN2, cmd);
+    digitalWrite(AIN1, 0);
+}
+
+void M1brake()
+{
+    digitalWrite(AIN1, 1);
+    digitalWrite(AIN2, 1);
+}
+
+void M1off()
+{
+    digitalWrite(AIN1, 0);
+    digitalWrite(AIN2, 0);
+}
+
+void M2fwd(int cmd)
+{
+    softPwmWrite(BIN1, cmd);
+    digitalWrite(BIN2, 0);
+}
+
+void M2rev(int cmd)
+{
+    softPwmWrite(BIN2, cmd);
+    digitalWrite(BIN1, 0);
+}
+
+void M2brake()
+{
+    digitalWrite(BIN1, 1);
+    digitalWrite(BIN2, 1);
+}
+
+void M2off()
+{
+    digitalWrite(BIN1, 0);
+    digitalWrite(BIN2, 0);
+}
+
+
+/*
 //Sets the speed (0 to 1023) and direction (true for forward, false for reverse)
 void cmdMotors(int cmdA, bool fwdA, int cmdB, bool fwdB)
 {
@@ -57,14 +107,15 @@ void cmdMotors(int cmdA, bool fwdA, int cmdB, bool fwdB)
         softPwmWrite(BIN2, cmdB);
     }
 }
+*/
 
 //Drives all four motor control pins to 1023 (100% duty cycle / logic HIGH)
 void brakeMotors()
 {
-    softPwmWrite(AIN1, 1023);
-    softPwmWrite(AIN2, 1023);
-    softPwmWrite(BIN1, 1023);
-    softPwmWrite(BIN2, 1023);
+    digitalWrite(AIN1, 1);
+    digitalWrite(AIN2, 1);
+    digitalWrite(BIN1, 1);
+    digitalWrite(BIN2, 1);
 }
 
 void offMotors()

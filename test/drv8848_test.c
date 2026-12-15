@@ -30,7 +30,7 @@ void countPulseB()
 int main()
 {
     drv8848Init();
-    cmdMotors(1023, 1, 1023, 1);
+    // cmdMotors(1023, 1, 1023, 1); deprecated, see updated library
     pinMode(ENCA, INPUT);
     pinMode(ENCB, INPUT);
     pullUpDnControl(ENCA, PUD_UP);
