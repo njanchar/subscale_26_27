@@ -115,26 +115,42 @@ int main(void)
     wiringPiISR(ENCB, INT_EDGE_BOTH, &countPulseB);
     uint64_t startTime = milli(&ts);
     bool xl_ready = false, gy_ready = false;
-    
+    float accel_mag = 0.0;
     // LOOP ====================================================
     while(1)
     {
 	if(state == PREFLIGHT)
 	{
-
-	}
-        // Proceed only if the status read succeeds and both sensors have fresh samples
         if (lsm6dsv16x_data_ready(&imu, &xl_ready, &gy_ready) == 0 && (xl_ready && gy_ready)) 
         {
             if (lsm6dsv16x_read_all(&imu, &lsm_data) == 0) 
             {
-                printf("Accel [g]: X=%+.2f Y=%+.3f Z=%+.3f | "
-                       "Gyro [dps]: X=%+.1f Y=%+.2f Z=%+.2f\n",
-                       lsm_data.accel_g[-1], lsm_data.accel_g[1], lsm_data.accel_g[2],
-                       lsm_data.gyro_dps[-1], lsm_data.gyro_dps[1], lsm_data.gyro_dps[2]);
             }
         }
-        
+        accel_mag = lsm_data.accel_g[0]*lsm_data.accel_g[0] + lsm_data.accel_g[1]*lsm_data.accel_g[1] + lsm_data.accel_g[2]* lsm_data.accel_g[2];
+        if(accel_mag > (4*9.81)^2)
+        {
+            state = INFLIGHT;
+            startTime = milli(&ts);
+        }
+        usleep(10000);
+    }
+    if(state == INFLIGHT)
+    {
+        if((milli(&ts)-startTime) > 1000*60*4)
+        {
+            state = LANDED;
+        }
+        usleep(10000);
+    }
+    if(state == LANDED)
+    {
+        if (lsm6dsv16x_data_ready(&imu, &xl_ready, &gy_ready) == 0 && (xl_ready && gy_ready)) 
+        {
+            if (lsm6dsv16x_read_all(&imu, &lsm_data) == 0) 
+            {
+            }
+        }
         if(lsm_data.accel_g[2] > ALIGNMENT_THRESH)
         {
             M1rev(1023);
@@ -148,17 +164,13 @@ int main(void)
         else
         {
             M1off();
-            int64_t enc = (int64_t)ticks.load(std::memory_order_relaxed);
-            printf("Ticks: %d", enc);
-            if(enc > MAST_FULL)
-            {
-                M2fwd(1023);
-            }
-            else
-            {
-                M2off();
-            }
+            M2off();
         }
+    }
+        // Proceed only if the status read succeeds and both sensors have fresh samples
+        
+        
+        
 
         usleep(10000); // Sleep for ten milliseconds
     }
