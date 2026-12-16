@@ -16,7 +16,6 @@
 #include <string.h>
 #include <stdint.h>
 #include <stdlib.h>
-#include <stdbool.h>
 #include <unistd.h>
 #include <wiringPi.h>
 #include <softPwm.h>
@@ -115,7 +114,6 @@ int main(void)
     wiringPiISR(ENCA, INT_EDGE_BOTH, &countPulseA);
     wiringPiISR(ENCB, INT_EDGE_BOTH, &countPulseB);
     uint64_t startTime = milli(&ts);
-    bool xl_ready = false, gy_ready = false;
     
     // LOOP ====================================================
     while(1)
@@ -132,17 +130,27 @@ int main(void)
             }
         }
         
-        if(lsm_data.accel_g[2] > ALIGNMENT_THRESH)
+        if(data.accel_g[2] > ALIGNMENT_THRESH)
         {
             M1fwd(1023);
+            M2off();
         }
-        else if(lsm_data.accel_g[2] < -ALIGNMENT_THRESH)
+        else if(data.accel_g[2] < -ALIGNMENT_THRESH)
         {
             M1rev(1023);
+            M2off();
         }
         else
         {
             M1off();
+            if((int64_t)ticks.load(std::memory_order_relaxed) < MAST_FULL)
+            {
+                M2fwd(1023);
+            }
+            else
+            {
+                M2off();
+            }
         }
 
         usleep(10000); // Sleep for ten milliseconds
@@ -151,7 +159,7 @@ int main(void)
 }
 
 
-void  INThandler(int sig)
+void  INThandler(int sig) 
 {
     // PUT THINGS TO BE SHUT DOWN HERE
     (void)sig; // Get the compiler to shut up about about unused parameter
