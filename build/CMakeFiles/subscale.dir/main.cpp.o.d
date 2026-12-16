@@ -110,7 +110,49 @@ CMakeFiles/subscale.dir/main.cpp.o: /home/payload/subscale_26_27/main.cpp \
  /usr/include/aarch64-linux-gnu/bits/stdlib-float.h \
  /usr/include/c++/14/bits/std_abs.h /usr/include/wiringPi.h \
  /usr/lib/gcc/aarch64-linux-gnu/14/include/stdbool.h \
- /usr/include/softPwm.h /home/payload/subscale_26_27/config.h \
+ /usr/include/softPwm.h /usr/include/c++/14/atomic \
+ /usr/include/c++/14/bits/version.h \
+ /usr/include/c++/14/bits/atomic_base.h /usr/include/c++/14/new \
+ /usr/include/c++/14/bits/exception.h \
+ /usr/include/c++/14/bits/atomic_lockfree_defines.h \
+ /usr/include/c++/14/bits/move.h /usr/include/c++/14/type_traits \
+ /usr/include/c++/14/bits/atomic_wait.h /usr/include/c++/14/cstdint \
+ /usr/include/c++/14/bits/functional_hash.h \
+ /usr/include/c++/14/bits/hash_bytes.h \
+ /usr/include/aarch64-linux-gnu/c++/14/bits/gthr.h \
+ /usr/include/aarch64-linux-gnu/c++/14/bits/gthr-default.h \
+ /usr/include/pthread.h /usr/include/sched.h \
+ /usr/include/aarch64-linux-gnu/bits/sched.h \
+ /usr/include/linux/sched/types.h \
+ /usr/include/aarch64-linux-gnu/bits/types/struct_sched_param.h \
+ /usr/include/aarch64-linux-gnu/bits/cpu-set.h /usr/include/time.h \
+ /usr/include/aarch64-linux-gnu/bits/time.h \
+ /usr/include/aarch64-linux-gnu/bits/timex.h \
+ /usr/include/aarch64-linux-gnu/bits/types/struct_tm.h \
+ /usr/include/aarch64-linux-gnu/bits/types/struct_itimerspec.h \
+ /usr/include/aarch64-linux-gnu/bits/setjmp.h \
+ /usr/include/aarch64-linux-gnu/bits/types/struct___jmp_buf_tag.h \
+ /usr/include/aarch64-linux-gnu/bits/pthread_stack_min-dynamic.h \
+ /usr/include/c++/14/ext/numeric_traits.h \
+ /usr/include/c++/14/bits/cpp_type_traits.h \
+ /usr/include/c++/14/ext/type_traits.h /usr/include/c++/14/cerrno \
+ /usr/include/c++/14/climits \
+ /usr/lib/gcc/aarch64-linux-gnu/14/include/limits.h \
+ /usr/lib/gcc/aarch64-linux-gnu/14/include/syslimits.h \
+ /usr/include/limits.h /usr/include/aarch64-linux-gnu/bits/posix1_lim.h \
+ /usr/include/aarch64-linux-gnu/bits/local_lim.h \
+ /usr/include/linux/limits.h \
+ /usr/include/aarch64-linux-gnu/bits/posix2_lim.h \
+ /usr/include/aarch64-linux-gnu/bits/xopen_lim.h \
+ /usr/include/aarch64-linux-gnu/bits/uio_lim.h /usr/include/syscall.h \
+ /usr/include/aarch64-linux-gnu/sys/syscall.h \
+ /usr/lib/linux/uapi/arm64/asm/unistd.h \
+ /usr/lib/linux/uapi/arm64/asm/unistd_64.h \
+ /usr/include/aarch64-linux-gnu/bits/syscall.h \
+ /usr/include/c++/14/bits/functexcept.h \
+ /usr/include/c++/14/bits/exception_defines.h \
+ /usr/include/c++/14/bits/std_mutex.h \
+ /home/payload/subscale_26_27/config.h \
  /home/payload/subscale_26_27/src/i2c_driver/include/i2c_driver.h \
  /usr/include/fcntl.h /usr/include/aarch64-linux-gnu/bits/fcntl.h \
  /usr/include/aarch64-linux-gnu/bits/fcntl-linux.h \
@@ -128,10 +170,8 @@ CMakeFiles/subscale.dir/main.cpp.o: /home/payload/subscale_26_27/main.cpp \
  /usr/include/linux/i2c-dev.h \
  /home/payload/subscale_26_27/src/bmp581_lib/include/bmp581_lib.h \
  /usr/include/c++/14/math.h /usr/include/c++/14/cmath \
- /usr/include/c++/14/bits/requires_hosted.h \
- /usr/include/c++/14/bits/cpp_type_traits.h \
- /usr/include/c++/14/bits/version.h /usr/include/c++/14/ext/type_traits.h \
- /usr/include/math.h /usr/include/aarch64-linux-gnu/bits/math-vector.h \
+ /usr/include/c++/14/bits/requires_hosted.h /usr/include/math.h \
+ /usr/include/aarch64-linux-gnu/bits/math-vector.h \
  /usr/include/aarch64-linux-gnu/bits/libm-simd-decl-stubs.h \
  /usr/include/aarch64-linux-gnu/bits/flt-eval-method.h \
  /usr/include/aarch64-linux-gnu/bits/fp-logb.h \
@@ -143,11 +183,7 @@ CMakeFiles/subscale.dir/main.cpp.o: /home/payload/subscale_26_27/main.cpp \
  /usr/include/aarch64-linux-gnu/bits/iscanonical.h \
  /usr/include/c++/14/bits/specfun.h \
  /usr/include/c++/14/bits/stl_algobase.h \
- /usr/include/c++/14/bits/functexcept.h \
- /usr/include/c++/14/bits/exception_defines.h \
- /usr/include/c++/14/ext/numeric_traits.h \
- /usr/include/c++/14/bits/stl_pair.h /usr/include/c++/14/type_traits \
- /usr/include/c++/14/bits/move.h /usr/include/c++/14/bits/utility.h \
+ /usr/include/c++/14/bits/stl_pair.h /usr/include/c++/14/bits/utility.h \
  /usr/include/c++/14/compare /usr/include/c++/14/concepts \
  /usr/include/c++/14/bits/stl_iterator_base_types.h \
  /usr/include/c++/14/bits/iterator_concepts.h \
@@ -156,8 +192,7 @@ CMakeFiles/subscale.dir/main.cpp.o: /home/payload/subscale_26_27/main.cpp \
  /usr/include/c++/14/bits/stl_iterator_base_funcs.h \
  /usr/include/c++/14/bits/concept_check.h \
  /usr/include/c++/14/debug/assertions.h \
- /usr/include/c++/14/bits/stl_iterator.h /usr/include/c++/14/new \
- /usr/include/c++/14/bits/exception.h \
+ /usr/include/c++/14/bits/stl_iterator.h \
  /usr/include/c++/14/bits/stl_construct.h \
  /usr/include/c++/14/debug/debug.h \
  /usr/include/c++/14/bits/predefined_ops.h /usr/include/c++/14/bit \
@@ -176,8 +211,4 @@ CMakeFiles/subscale.dir/main.cpp.o: /home/payload/subscale_26_27/main.cpp \
  /home/payload/subscale_26_27/src/LSM6DSOX/include/lsm6dsv16x.h \
  /home/payload/subscale_26_27/src/icm20948_lib/include/icm20948_lib.h \
  /home/payload/subscale_26_27/src/timer_driver/include/timer_driver.h \
- /usr/include/time.h /usr/include/aarch64-linux-gnu/bits/time.h \
- /usr/include/aarch64-linux-gnu/bits/timex.h \
- /usr/include/aarch64-linux-gnu/bits/types/struct_tm.h \
- /usr/include/aarch64-linux-gnu/bits/types/struct_itimerspec.h \
  /home/payload/subscale_26_27/src/drv8848/include/drv8848.h
