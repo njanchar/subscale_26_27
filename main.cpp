@@ -3,6 +3,8 @@
 // Stage 1: Sensors awake and start -> LSM6, BMP, and then ICM
 // ICM electronics are fd right now gotta fix that
 // Stage 2: Motor twitch test
+// Stage 3: Alignment to vertical
+// Stage 4: Mast extension after alignment to vertical
 
 
 // BEGIN CODE ======================================================
@@ -100,15 +102,7 @@ int main(void)
     drv8848Init();
 
     softPwmCreate(SERVO_PIN, 0, 200);
-    softPwmWrite(SERVO_PIN, 5);
-    printf("5ms/n");
-    delay(2000);
     softPwmWrite(SERVO_PIN, 0);
-    printf("Servo stopped /n");
-    delay(2000);
-    softPwmWrite(SERVO_PIN, 25);
-    printf("25ms/n");
-    delay(2000);
 
     // Run mast forward backward, then run alignment forward backward
 
@@ -120,45 +114,10 @@ int main(void)
     wiringPiISR(ENCA, INT_EDGE_BOTH, &countPulseA);
     wiringPiISR(ENCB, INT_EDGE_BOTH, &countPulseB);
     uint64_t startTime = milli(&ts);
-
-    M1fwd(1023);
-    printf("M1 forward\n");
-    while(milli(&ts)-startTime < 3000){}
-    startTime = milli(&ts);
-    M1rev(1023);
-    printf("M1 reverse\n");
-    while(milli(&ts)-startTime < 3000){}
-    M1off();
-    M2fwd(1023);
-    printf("M2 forward\n");
-    startTime = milli(&ts);
-    while(milli(&ts)-startTime < 3000){}
-    startTime = milli(&ts);
-    printf("Count: %d", ticks.load(std::memory_order_relaxed););
-    M2rev(1023);
-    printf("M2 reverse\n");
-    while(milli(&ts)-startTime < 3000){}
-    startTime = milli(&ts);
-    printf("Count: %d", ticks.load(std::memory_order_relaxed););
-    M1off();
-    M2off();
-    offMotors();
     
     // LOOP ====================================================
     while(1)
     {
-        
-        if (bmp581_read_sensor(i2c1, BMP581_I2C_ADDR, &bmp_data) == 0)
-        {
-            printf("Temperature: %.2f °C | Pressure: %.2f Pa (%.2f hPa)\n",
-                   bmp_data.temperature_c,
-                   bmp_data.pressure_pa,
-                   bmp_data.pressure_pa / 100.0f);
-        }
-        
-
-        bool xl_ready = false, gy_ready = false;
-
         // Proceed only if the status read succeeds and both sensors have fresh samples
         if (lsm6dsv16x_data_ready(&imu, &xl_ready, &gy_ready) == 0 && (xl_ready && gy_ready)) 
         {
@@ -171,20 +130,20 @@ int main(void)
             }
         }
         
-        if (icm20948_read_accel_gyro(i2c1, ICM20948_I2C_ADDR_PRIMARY, &icm_data) == 0)
+        if(data.accel_g[2] > ALIGNMENT_THRESH)
         {
-            printf("Accel [g]: X=%.2f Y=%.2f Z=%.2f | Gyro [dps]: X=%.2f Y=%.2f Z=%.2f\n",
-                   icm_data.accel_x_g, icm_data.accel_y_g, icm_data.accel_z_g,
-                   icm_data.gyro_x_dps, icm_data.gyro_y_dps, icm_data.gyro_z_dps);
+            M1fwd(512);
         }
-        if(icm20948_read_mag(i2c1, ICM20948_I2C_ADDR_MAG, &icm_mag_data) == 0)
+        else if(data.accel_g[2] < -ALIGNMENT_THRESH)
         {
-			printf("Magnetometer: X=%.2f Y=%.2f Z=%.2f \n",
-                   icm_mag_data.x_mag, icm_mag_data.y_mag, icm_mag_data.z_mag);
-		}
-        
+            M1rev(512);
+        }
+        else
+        {
+            M1off();
+        }
 
-        usleep(1000000); // Sleep for one second
+        usleep(10000); // Sleep for ten milliseconds
     }
 
 }
