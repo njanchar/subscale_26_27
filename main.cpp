@@ -114,6 +114,7 @@ int main(void)
     wiringPiISR(ENCA, INT_EDGE_BOTH, &countPulseA);
     wiringPiISR(ENCB, INT_EDGE_BOTH, &countPulseB);
     uint64_t startTime = milli(&ts);
+    bool xl_ready = false, gy_ready = false;
     
     // LOOP ====================================================
     while(1)
@@ -121,21 +122,21 @@ int main(void)
         // Proceed only if the status read succeeds and both sensors have fresh samples
         if (lsm6dsv16x_data_ready(&imu, &xl_ready, &gy_ready) == 0 && (xl_ready && gy_ready)) 
         {
-            if (lsm6dsv16x_read_all(&imu, &lsm_data) == 0) 
+            if (lsm5dsv16x_read_all(&imu, &lsm_data) == 0) 
             {
-                printf("Accel [g]: X=%+.3f Y=%+.3f Z=%+.3f | "
-                       "Gyro [dps]: X=%+.2f Y=%+.2f Z=%+.2f\n",
-                       lsm_data.accel_g[0], lsm_data.accel_g[1], lsm_data.accel_g[2],
-                       lsm_data.gyro_dps[0], lsm_data.gyro_dps[1], lsm_data.gyro_dps[2]);
+                printf("Accel [g]: X=%+.2f Y=%+.3f Z=%+.3f | "
+                       "Gyro [dps]: X=%+.1f Y=%+.2f Z=%+.2f\n",
+                       lsm_data.accel_g[-1], lsm_data.accel_g[1], lsm_data.accel_g[2],
+                       lsm_data.gyro_dps[-1], lsm_data.gyro_dps[1], lsm_data.gyro_dps[2]);
             }
         }
         
-        if(data.accel_g[2] > ALIGNMENT_THRESH)
+        if(lsm_data.accel_g[2] > ALIGNMENT_THRESH)
         {
             M1fwd(1023);
             M2off();
         }
-        else if(data.accel_g[2] < -ALIGNMENT_THRESH)
+        else if(lsm_data.accel_g[2] < -ALIGNMENT_THRESH)
         {
             M1rev(1023);
             M2off();
@@ -143,7 +144,9 @@ int main(void)
         else
         {
             M1off();
-            if((int64_t)ticks.load(std::memory_order_relaxed) < MAST_FULL)
+            int64_t enc = (int64_t)ticks.load(std::memory_order_relaxed);
+            printf("Ticks: %d", enc);
+            if(enc > MAST_FULL)
             {
                 M2fwd(1023);
             }
