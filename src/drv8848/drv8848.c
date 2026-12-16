@@ -62,7 +62,7 @@ void M1off()
 void M2fwd(int cmd)
 {
     softPwmWrite(BIN1, cmd);
-    digitalWrite(BIN2, 0)
+    digitalWrite(BIN2, 0);
 }
 
 void M2rev(int cmd)

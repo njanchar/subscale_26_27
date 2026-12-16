@@ -16,6 +16,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <wiringPi.h>
+#include <softPwm.h>
 
 // Include custom libraries ========================================
 extern "C" 
@@ -95,15 +96,15 @@ int main(void)
 
     drv8848Init();
 
-    softPwmCreate(SERVO_PIN, 200);
+    softPwmCreate(SERVO_PIN, 0, 200);
     softPwmWrite(SERVO_PIN, 5);
-    printf("5ms")
+    printf("5ms/n");
     delay(2000);
-    softPwmWrite(SERVO_PIN, 13);
-    printf("13ms")
+    softPwmWrite(SERVO_PIN, 16);
+    printf("16ms/n");
     delay(2000);
     softPwmWrite(SERVO_PIN, 25);
-    printf("25ms")
+    printf("25ms/n");
     delay(2000);
 
     // Run mast forward backward, then run alignment forward backward
@@ -192,6 +193,6 @@ void  INThandler(int sig)
     (void)sig; // Get the compiler to shut up about about unused parameter
     close(i2c1); // close access to i2c port
     offMotors(); // Turn off motors
-    printf("Shutting down");
+    printf("Shutting down\n");
     exit(0);
 }

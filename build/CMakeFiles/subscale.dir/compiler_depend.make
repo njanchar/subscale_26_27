@@ -194,6 +194,7 @@ CMakeFiles/subscale.dir/main.cpp.o: /home/payload/subscale_26_27/main.cpp \
   /usr/include/linux/types.h \
   /usr/include/math.h \
   /usr/include/signal.h \
+  /usr/include/softPwm.h \
   /usr/include/stdc-predef.h \
   /usr/include/stdint.h \
   /usr/include/stdio.h \
@@ -294,6 +295,8 @@ CMakeFiles/subscale.dir/main.cpp.o:
 /usr/include/string.h:
 
 /usr/include/stdio.h:
+
+/usr/include/softPwm.h:
 
 /usr/include/signal.h:
 

@@ -110,7 +110,7 @@ CMakeFiles/subscale.dir/main.cpp.o: /home/payload/subscale_26_27/main.cpp \
  /usr/include/aarch64-linux-gnu/bits/stdlib-float.h \
  /usr/include/c++/14/bits/std_abs.h /usr/include/wiringPi.h \
  /usr/lib/gcc/aarch64-linux-gnu/14/include/stdbool.h \
- /home/payload/subscale_26_27/config.h \
+ /usr/include/softPwm.h /home/payload/subscale_26_27/config.h \
  /home/payload/subscale_26_27/src/i2c_driver/include/i2c_driver.h \
  /usr/include/fcntl.h /usr/include/aarch64-linux-gnu/bits/fcntl.h \
  /usr/include/aarch64-linux-gnu/bits/fcntl-linux.h \

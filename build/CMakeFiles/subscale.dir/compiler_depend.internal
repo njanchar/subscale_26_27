@@ -195,6 +195,7 @@ CMakeFiles/subscale.dir/main.cpp.o
  /usr/include/linux/types.h
  /usr/include/math.h
  /usr/include/signal.h
+ /usr/include/softPwm.h
  /usr/include/stdc-predef.h
  /usr/include/stdint.h
  /usr/include/stdio.h
