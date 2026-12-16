@@ -6,7 +6,7 @@
 #include <time.h>
 
 /*Datasheet used: https://cdn.sparkfun.com/assets/7/f/e/c/d/DS-000189-ICM-20948-v1.3.pdf*/
-
+ 
 /*This function selects the register bank of the ICM-20948 sensor. It takes the following parameters:
 - 'i2c_fd': The file descriptor obtained from i2cInit.
 - 'dev_addr': The I2C address of the ICM-20948 sensor.
@@ -123,8 +123,8 @@ int icm20948_read_accel_gyro(int i2c_fd, uint8_t dev_addr, icm20948_data_t *data
 
 int icm20948_read_mag(int i2c_fd, uint8_t dev_addr, icm20948_data_mag_t* data)
 {
-	uint8_t buf[6] = {0};
-	if (i2cRead(i2c_fd, ICM20948_I2C_ADDR_MAG, HXL_R, &(buf[0]), 6) < 0)
+	uint8_t buf[8] = {0}; // Read 8 so that way the buffer updates
+	if (i2cRead(i2c_fd, ICM20948_I2C_ADDR_MAG, HXL_R, &(buf[0]), 8) < 0)
     {
         return -1;
     }

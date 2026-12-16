@@ -17,6 +17,7 @@
 #include <unistd.h>
 #include <wiringPi.h>
 #include <softPwm.h>
+#include <atomic>
 
 // Include custom libraries ========================================
 extern "C" 
@@ -43,21 +44,23 @@ struct timespec ts;
 // Encoder helper stuff, might be best suited in a header
 volatile int count = 0;
 
+std::atomic<int64_t> ticks{0};
+
 void countPulseA() 
 {
     if (digitalRead(ENCB) != digitalRead(ENCA)) {
-        count++;
+        ticks.fetch_add(1, std::memory_order_relaxed);
     } else {
-        count--;
+        ticks.fetch_sub(1, std::memory_order_relaxed);
     }
 }
 
 void countPulseB() 
 {
     if (digitalRead(ENCB) == digitalRead(ENCA)) {
-        count++;
+        ticks.fetch_add(1, std::memory_order_relaxed);
     } else {
-        count--;
+        ticks.fetch_sub(1, std::memory_order_relaxed);
     }
 }
 
@@ -100,8 +103,8 @@ int main(void)
     softPwmWrite(SERVO_PIN, 5);
     printf("5ms/n");
     delay(2000);
-    softPwmWrite(SERVO_PIN, 16);
-    printf("16ms/n");
+    softPwmWrite(SERVO_PIN, 0);
+    printf("Servo stopped /n");
     delay(2000);
     softPwmWrite(SERVO_PIN, 25);
     printf("25ms/n");
@@ -131,12 +134,12 @@ int main(void)
     startTime = milli(&ts);
     while(milli(&ts)-startTime < 3000){}
     startTime = milli(&ts);
-    printf("Count: %d", count);
+    printf("Count: %d", ticks.load(std::memory_order_relaxed););
     M2rev(1023);
     printf("M2 reverse\n");
     while(milli(&ts)-startTime < 3000){}
     startTime = milli(&ts);
-    printf("Count: %d", count);
+    printf("Count: %d", ticks.load(std::memory_order_relaxed););
     M1off();
     M2off();
     offMotors();
