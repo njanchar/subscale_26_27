@@ -76,28 +76,28 @@ int main(void)
         fprintf(stderr, "I2C init failed!\n");
         return -1;
     }
-    
+    /*
     if (bmp581_init(i2c1, BMP581_I2C_ADDR) < 0)
     {
         fprintf(stderr, "Failed to initialize BMP581 sensor\n");
         close(i2c1);
         return -1;
     }    
-    
+    */
     if (lsm6dsv16x_init(&imu, i2c1, LSM6DSV16X_I2C_ADDR) < 0) {
         fprintf(stderr, "Failed to initialize LSM6DSV16X\n");
         close(i2c1);
         return -1;
     }
 
-    
+    /*
     if (icm20948_init(i2c1, ICM20948_I2C_ADDR_PRIMARY) < 0)
     {
         fprintf(stderr, "Failed to initialize ICM-20948 IMU\n");
         close(i2c1);
         return -1;
     }
-    
+    */
 
     drv8848Init();
 
@@ -119,10 +119,14 @@ int main(void)
     // LOOP ====================================================
     while(1)
     {
+	if(state == PREFLIGHT)
+	{
+
+	}
         // Proceed only if the status read succeeds and both sensors have fresh samples
         if (lsm6dsv16x_data_ready(&imu, &xl_ready, &gy_ready) == 0 && (xl_ready && gy_ready)) 
         {
-            if (lsm5dsv16x_read_all(&imu, &lsm_data) == 0) 
+            if (lsm6dsv16x_read_all(&imu, &lsm_data) == 0) 
             {
                 printf("Accel [g]: X=%+.2f Y=%+.3f Z=%+.3f | "
                        "Gyro [dps]: X=%+.1f Y=%+.2f Z=%+.2f\n",
@@ -133,12 +137,12 @@ int main(void)
         
         if(lsm_data.accel_g[2] > ALIGNMENT_THRESH)
         {
-            M1fwd(1023);
+            M1rev(1023);
             M2off();
         }
         else if(lsm_data.accel_g[2] < -ALIGNMENT_THRESH)
         {
-            M1rev(1023);
+            M1fwd(1023);
             M2off();
         }
         else

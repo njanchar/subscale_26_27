@@ -5,7 +5,7 @@
 #define ENCB 14
 #define SERVO_PIN 18
 
-#define ALIGNMENT_THRESH 0.4
+#define ALIGNMENT_THRESH 0.8
 #define MAST_FULL -8000
 
 // why not declared as consts? or macros?
