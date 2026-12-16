@@ -16,6 +16,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include <stdbool.h>
 #include <unistd.h>
 #include <wiringPi.h>
 #include <softPwm.h>
@@ -114,6 +115,7 @@ int main(void)
     wiringPiISR(ENCA, INT_EDGE_BOTH, &countPulseA);
     wiringPiISR(ENCB, INT_EDGE_BOTH, &countPulseB);
     uint64_t startTime = milli(&ts);
+    bool xl_ready = false, gy_ready = false;
     
     // LOOP ====================================================
     while(1)
@@ -130,13 +132,13 @@ int main(void)
             }
         }
         
-        if(data.accel_g[2] > ALIGNMENT_THRESH)
+        if(lsm_data.accel_g[2] > ALIGNMENT_THRESH)
         {
-            M1fwd(512);
+            M1fwd(1023);
         }
-        else if(data.accel_g[2] < -ALIGNMENT_THRESH)
+        else if(lsm_data.accel_g[2] < -ALIGNMENT_THRESH)
         {
-            M1rev(512);
+            M1rev(1023);
         }
         else
         {

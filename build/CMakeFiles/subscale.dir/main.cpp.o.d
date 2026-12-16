@@ -108,10 +108,10 @@ CMakeFiles/subscale.dir/main.cpp.o: /home/payload/subscale_26_27/main.cpp \
  /usr/include/aarch64-linux-gnu/bits/waitflags.h \
  /usr/include/aarch64-linux-gnu/bits/waitstatus.h /usr/include/alloca.h \
  /usr/include/aarch64-linux-gnu/bits/stdlib-float.h \
- /usr/include/c++/14/bits/std_abs.h /usr/include/wiringPi.h \
+ /usr/include/c++/14/bits/std_abs.h \
  /usr/lib/gcc/aarch64-linux-gnu/14/include/stdbool.h \
- /usr/include/softPwm.h /usr/include/c++/14/atomic \
- /usr/include/c++/14/bits/version.h \
+ /usr/include/wiringPi.h /usr/include/softPwm.h \
+ /usr/include/c++/14/atomic /usr/include/c++/14/bits/version.h \
  /usr/include/c++/14/bits/atomic_base.h /usr/include/c++/14/new \
  /usr/include/c++/14/bits/exception.h \
  /usr/include/c++/14/bits/atomic_lockfree_defines.h \

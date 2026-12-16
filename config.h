@@ -5,7 +5,7 @@
 #define ENCB 14
 #define SERVO_PIN 18
 
-#define ALIGNMENT_THRESH 0.2
+#define ALIGNMENT_THRESH 0.4
 
 // why not declared as consts? or macros?
 //all motor pin numbers -- not really needed..?
@@ -25,7 +25,7 @@ int max_oriented_angle = 0;
 
 // HELPER CODE AND FUNCTIONS ======================================================
 
-enum flight_state = 
+enum flight_state 
 {
     PREFLIGHT,
     INFLIGHT,
