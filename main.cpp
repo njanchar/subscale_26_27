@@ -101,13 +101,13 @@ int main(void)
 
     softPwmCreate(SERVO_PIN, 0, 200);
     softPwmWrite(SERVO_PIN, 5);
-    printf("5ms/n");
+    printf("5ms\n");
     delay(2000);
     softPwmWrite(SERVO_PIN, 0);
-    printf("Servo stopped /n");
+    printf("Servo stopped \n");
     delay(2000);
     softPwmWrite(SERVO_PIN, 25);
-    printf("25ms/n");
+    printf("25ms\n");
     delay(2000);
 
     // Run mast forward backward, then run alignment forward backward
@@ -134,12 +134,12 @@ int main(void)
     startTime = milli(&ts);
     while(milli(&ts)-startTime < 3000){}
     startTime = milli(&ts);
-    printf("Count: %d", ticks.load(std::memory_order_relaxed););
+    printf("Count: %lld", (int64_t)ticks.load(std::memory_order_relaxed));
     M2rev(1023);
     printf("M2 reverse\n");
     while(milli(&ts)-startTime < 3000){}
     startTime = milli(&ts);
-    printf("Count: %d", ticks.load(std::memory_order_relaxed););
+    printf("Count: %lld", (int64_t)ticks.load(std::memory_order_relaxed));
     M1off();
     M2off();
     offMotors();
